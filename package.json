@@ -1,0 +1,10 @@
+{
+  "name": "vap-copier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema web VAP Copier",
+  "scripts": {
+    "start": "node server.js",
+    "start:decolecta": "powershell -NoProfile -ExecutionPolicy Bypass -File ./start-decolecta.ps1"
+  }
+}

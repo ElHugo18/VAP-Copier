@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <title>VAP Copier</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#inventario" aria-label="VAP Copier inicio">
+        <span class="brand-mark">V</span>
+        <span><strong>VAP</strong><small>Copier</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inventario" class="nav-item active" data-route="inventario"><span class="nav-icon">▦</span><span>Inventario</span></a>
+        <a href="#ventas" class="nav-item" data-route="ventas"><span class="nav-icon">◫</span><span>Ventas</span></a>
+        <a href="#contadores" class="nav-item" data-route="contadores"><span class="nav-icon">#</span><span>Contadores</span></a>
+        <a href="#equipos" class="nav-item" data-route="equipos"><span class="nav-icon">▰</span><span>Equipos</span></a>
+        <a href="#clientes" class="nav-item" data-route="clientes"><span class="nav-icon">♙</span><span>Clientes</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="status-dot"></div>
+        <span>Sistema operativo</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Abrir menú">☰</button>
+        <div>
+          <p class="eyebrow">Panel administrativo</p>
+          <h1 id="pageTitle">Inventario</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="secondary-button data-transfer-button" id="backupButton" type="button" hidden>Descargar respaldo local</button>
+          <button class="secondary-button data-transfer-button" id="importBackupButton" type="button" hidden>Importar respaldo</button>
+          <button class="secondary-button" id="logoutButton" type="button" hidden>Cerrar sesión</button>
+          <button class="icon-button" aria-label="Notificaciones">●</button>
+          <div class="avatar">VA</div>
+        </div>
+      </header>
+      <div id="app" class="page-container" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <input type="file" id="backupFileInput" accept="application/json,.json" hidden>
+  <script type="module" src="js/app.js?v=3"></script>
+</body>
+</html>

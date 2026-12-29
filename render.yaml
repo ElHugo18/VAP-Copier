@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: vap-copier
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: REQUIRE_REMOTE_DATA
+        value: "true"
+      - key: DOCUMENT_PROVIDER
+        value: decolecta
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: DECOLECTA_API_TOKEN
+        sync: false

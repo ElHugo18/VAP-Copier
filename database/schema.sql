@@ -1,0 +1,188 @@
+create table if not exists inventario (
+  id uuid primary key default gen_random_uuid(),
+  codigo text unique not null,
+  nombre text not null,
+  categoria text not null,
+  stock integer not null default 0,
+  minimo integer not null default 0,
+  precio numeric(12,2) not null default 0,
+  estado text not null default 'Disponible',
+  created_at timestamptz not null default now()
+);
+
+create table if not exists clientes (
+  id uuid primary key default gen_random_uuid(),
+  tipo_documento text,
+  documento text,
+  nombres text not null,
+  telefono text,
+  direccion text,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists equipos (
+  id uuid primary key default gen_random_uuid(),
+  codigo text unique not null,
+  marca text not null,
+  modelo text not null,
+  numero_serie text unique,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists alquileres_equipos (
+  id uuid primary key default gen_random_uuid(),
+  equipo_id uuid not null references equipos(id),
+  cliente_id uuid not null references clientes(id),
+  servicio text not null,
+  fecha_inicio date not null default current_date,
+  fecha_fin date,
+  estado text not null default 'activo' check (estado in ('activo', 'finalizado')),
+  created_at timestamptz not null default now()
+);
+
+create unique index if not exists alquileres_equipos_unico_activo
+  on alquileres_equipos (equipo_id) where estado = 'activo';
+
+create table if not exists ventas (
+  id uuid primary key default gen_random_uuid(),
+  numero text unique not null,
+  fecha timestamptz not null default now(),
+  cliente jsonb not null,
+  items jsonb not null,
+  metodo_pago text,
+  subtotal numeric(12,2) not null,
+  igv numeric(12,2) not null,
+  total numeric(12,2) not null
+);
+
+create table if not exists informes_contadores (
+  id uuid primary key default gen_random_uuid(),
+  cliente_id uuid,
+  equipo_id uuid references equipos(id),
+  alquiler_equipo_id uuid references alquileres_equipos(id),
+  cliente_nombre text not null,
+  area text not null,
+  año integer not null,
+  marca text not null,
+  modelo text not null,
+  numero_serie text,
+  codigo text,
+  tarifa numeric(12,4) not null default 0.05,
+  meses jsonb not null default '[]'::jsonb,
+  observaciones text,
+  creado_por text,
+  fecha_creacion timestamptz not null default now(),
+  numero_informe text,
+  mes_principal text,
+  asunto text,
+  para text,
+  de text,
+  fecha_texto text,
+  fecha_informe date,
+  asunto_primera text,
+  asunto_segunda text,
+  pie_nombre text,
+  pie_ruc text,
+  pie_cci text,
+  pie_direccion text,
+  pie_celular text,
+  pie_email text
+);
+
+alter table informes_contadores
+  add column if not exists equipo_id uuid references equipos(id),
+  add column if not exists alquiler_equipo_id uuid references alquileres_equipos(id),
+  add column if not exists para text,
+  add column if not exists de text,
+  add column if not exists fecha_texto text,
+  add column if not exists fecha_informe date,
+  add column if not exists asunto_primera text,
+  add column if not exists asunto_segunda text,
+  add column if not exists pie_nombre text,
+  add column if not exists pie_ruc text,
+  add column if not exists pie_cci text,
+  add column if not exists pie_direccion text,
+  add column if not exists pie_celular text,
+  add column if not exists pie_email text;
+
+alter table inventario enable row level security;
+alter table clientes enable row level security;
+alter table equipos enable row level security;
+alter table alquileres_equipos enable row level security;
+alter table ventas enable row level security;
+alter table informes_contadores enable row level security;
+
+grant select, insert, update, delete on table inventario, clientes, equipos, alquileres_equipos, ventas, informes_contadores to authenticated;
+
+-- Aplicación para una sola organización: crear usuarios desde Supabase Auth y
+-- mantener desactivado el registro público de usuarios.
+do $$
+declare
+  target_table text;
+begin
+  foreach target_table in array array['inventario', 'clientes', 'equipos', 'alquileres_equipos', 'ventas', 'informes_contadores'] loop
+    execute format('drop policy if exists authenticated_access on public.%I', target_table);
+    execute format(
+      'create policy authenticated_access on public.%I for all to authenticated using (true) with check (true)',
+      target_table
+    );
+  end loop;
+end $$;
+
+create or replace function public.registrar_venta(p_cliente jsonb, p_items jsonb, p_metodo_pago text)
+returns setof public.ventas
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+  item jsonb;
+  item_id uuid;
+  cantidad integer;
+  producto public.inventario%rowtype;
+  detalle jsonb := '[]'::jsonb;
+  subtotal numeric(12,2) := 0;
+  igv numeric(12,2);
+  venta public.ventas%rowtype;
+begin
+  if jsonb_typeof(p_items) is distinct from 'array' then
+    raise exception 'La lista de productos no es válida';
+  end if;
+  if jsonb_array_length(p_items) = 0 then
+    raise exception 'Agregue al menos un producto';
+  end if;
+
+  for item in select value from jsonb_array_elements(p_items) loop
+    item_id := nullif(item->>'id', '')::uuid;
+    cantidad := nullif(item->>'cantidad', '')::integer;
+    if item_id is null or cantidad is null or cantidad < 1 then
+      raise exception 'Producto o cantidad inválida';
+    end if;
+
+    select * into producto from public.inventario where id = item_id for update;
+    if not found then raise exception 'Producto no encontrado'; end if;
+    if producto.stock < cantidad then raise exception 'Stock insuficiente para %', producto.nombre; end if;
+
+    update public.inventario set stock = stock - cantidad where id = item_id;
+    subtotal := subtotal + producto.precio * cantidad;
+    detalle := detalle || jsonb_build_array(jsonb_build_object(
+      'id', producto.id, 'nombre', producto.nombre, 'precio', producto.precio, 'cantidad', cantidad
+    ));
+  end loop;
+
+  subtotal := round(subtotal, 2);
+  igv := round(subtotal * 0.18, 2);
+  insert into public.ventas (numero, fecha, cliente, items, metodo_pago, subtotal, igv, total)
+  values (
+    'VAP-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
+    now(), coalesce(p_cliente, '{}'::jsonb), detalle, p_metodo_pago,
+    subtotal, igv, subtotal + igv
+  )
+  returning * into venta;
+
+  return next venta;
+end;
+$$;
+
+revoke all on function public.registrar_venta(jsonb, jsonb, text) from public;
+grant execute on function public.registrar_venta(jsonb, jsonb, text) to authenticated;
