@@ -27,11 +27,23 @@ function readLocalArray(key) {
   }
 }
 
-function createIdMap(rows) {
+function createIdMap(rows, entity) {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('vap_copier_migration_ids') || '{}'); } catch {}
   const ids = new Map();
-  for (const row of rows) {
-    const id = String(row.id || '');
-    ids.set(id, UUID_PATTERN.test(id) ? id : crypto.randomUUID());
+  rows.forEach((row, index) => {
+    const originalId = String(row.id || `__missing_${index}`);
+    const mapKey = `${entity}:${originalId}`;
+    if (UUID_PATTERN.test(originalId)) ids.set(originalId, originalId);
+    else {
+      saved[mapKey] ||= crypto.randomUUID();
+      ids.set(originalId, saved[mapKey]);
+    }
+  });
+  try {
+    localStorage.setItem('vap_copier_migration_ids', JSON.stringify(saved));
+  } catch {
+    // IDs for this export remain stable in the generated file even if storage is unavailable.
   }
   return ids;
 }
@@ -49,12 +61,12 @@ function mappedId(map, id) {
 function makeBackupData() {
   const local = Object.fromEntries(Object.entries(TABLES).map(([name, key]) => [name, readLocalArray(key)]));
   const ids = {
-    clientes: createIdMap(local.clientes),
-    inventario: createIdMap(local.inventario),
-    equipos: createIdMap(local.equipos),
-    alquileres: createIdMap(local.alquileres),
-    ventas: createIdMap(local.ventas),
-    informes: createIdMap(local.informes)
+    clientes: createIdMap(local.clientes, 'clientes'),
+    inventario: createIdMap(local.inventario, 'inventario'),
+    equipos: createIdMap(local.equipos, 'equipos'),
+    alquileres: createIdMap(local.alquileres, 'alquileres'),
+    ventas: createIdMap(local.ventas, 'ventas'),
+    informes: createIdMap(local.informes, 'informes')
   };
 
   return {
