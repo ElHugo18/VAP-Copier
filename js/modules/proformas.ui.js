@@ -58,7 +58,7 @@ export async function renderProformas(container) {
           <div id="proformaDocumentItems">
           <section id="goodsProformaSection" class="proforma-type-section">
             <h3>DESCRIPCIÓN DEL BIEN</h3>
-            <div class="proforma-items-wrap"><table class="proforma-items-table">
+            <div class="proforma-items-wrap"><table id="goodsProformaTable" class="proforma-items-table">
               <thead><tr><th>CANT.</th><th>DESCRIPCIÓN DEL BIEN</th><th>PRECIO UNITARIO S/.</th><th>COSTO TOTAL S/.</th><th class="proforma-edit-only"></th></tr></thead>
               <tbody id="goodsProformaItems"></tbody>
               <tfoot><tr><td colspan="3"><strong>TOTAL S/.</strong></td><td><strong id="goodsProformaSubtotal">S/ 0.00</strong></td><td class="proforma-edit-only"></td></tr></tfoot>
@@ -73,13 +73,13 @@ export async function renderProformas(container) {
               <label>N° DE SERIE<input name="equipo_serie" placeholder="C298R900123"></label>
             </div>
             <h3>MANO DE OBRA</h3>
-            <div class="proforma-items-wrap"><table class="proforma-items-table">
+            <div class="proforma-items-wrap"><table id="laborProformaTable" class="proforma-items-table">
               <thead><tr><th>DESCRIPCIÓN DE LAS ACTIVIDADES A REALIZAR</th><th>COSTO S/.</th><th class="proforma-edit-only"></th></tr></thead>
               <tbody id="laborProformaItems"></tbody>
               <tfoot><tr><td><strong>TOTAL S/.</strong></td><td><strong id="laborProformaSubtotal">S/ 0.00</strong></td><td class="proforma-edit-only"></td></tr></tfoot>
             </table></div>
             <h3>REPUESTOS Y/O MATERIALES</h3>
-            <div class="proforma-items-wrap"><table class="proforma-items-table">
+            <div class="proforma-items-wrap"><table id="materialProformaTable" class="proforma-items-table">
               <thead><tr><th>CANT.</th><th>UNID.</th><th>DESCRIPCIÓN DEL REPUESTO Y/O MATERIAL</th><th>COSTO UNIT.</th><th>COSTO TOTAL</th><th class="proforma-edit-only"></th></tr></thead>
               <tbody id="materialProformaItems"></tbody>
               <tfoot><tr><td colspan="4"><strong>TOTAL S/.</strong></td><td><strong id="materialProformaSubtotal">S/ 0.00</strong></td><td class="proforma-edit-only"></td></tr></tfoot>
@@ -281,8 +281,8 @@ export async function renderProformas(container) {
       const catalogReference = type === 'materials' ? item.codigo : `${item.codigo} · ${item.unidad}`;
       return `<tr data-index="${index}">
         ${labor ? '' : `<td><input data-field="cantidad" type="number" min="0.01" step="0.01" value="${escapeHtml(item.cantidad)}" aria-label="Cantidad"></td>`}
-        <td><input data-field="descripcion" value="${escapeHtml(item.descripcion)}" aria-label="Descripción">${labor ? '' : `<small>${escapeHtml(catalogReference)}</small>`}</td>
         ${type === 'materials' ? `<td>${escapeHtml(item.unidad || 'Unidad')}</td>` : ''}
+        <td><input data-field="descripcion" value="${escapeHtml(item.descripcion)}" aria-label="Descripción">${labor ? '' : `<small>${escapeHtml(catalogReference)}</small>`}</td>
         ${labor ? '' : `<td><input data-field="precio" type="number" min="0" step="0.01" value="${escapeHtml(item.precio_unitario)}" aria-label="Precio unitario"></td>`}
         ${labor ? `<td><input data-field="precio" type="number" min="0" step="0.01" value="${escapeHtml(item.precio_unitario)}" aria-label="Costo de actividad"></td>` : ''}
         ${labor ? '' : `<td class="line-amount">${money(Number(item.cantidad) * Number(item.precio_unitario))}</td>`}

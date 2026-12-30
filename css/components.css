@@ -1447,37 +1447,38 @@
     text-align: center;
 }
 
-#goodsProformaSection .proforma-items-table th:nth-child(1) {
+#goodsProformaTable th:nth-child(1) {
     width: 58px;
 }
 
-#goodsProformaSection .proforma-items-table th:nth-child(3),
-#goodsProformaSection .proforma-items-table th:nth-child(4) {
+#goodsProformaTable th:nth-child(3),
+#goodsProformaTable th:nth-child(4) {
     width: 115px;
 }
 
-#goodsProformaSection .proforma-items-table th:nth-child(5),
-#serviceProformaSection .proforma-items-table th.proforma-edit-only {
+#goodsProformaTable th:nth-child(5),
+#laborProformaTable th.proforma-edit-only,
+#materialProformaTable th.proforma-edit-only {
     width: 40px;
 }
 
-#serviceProformaSection .proforma-items-wrap:first-of-type .proforma-items-table th:nth-child(2) {
+#laborProformaTable th:nth-child(2) {
     width: 115px;
 }
 
-#serviceProformaSection .proforma-items-wrap:last-of-type .proforma-items-table th:nth-child(1) {
+#materialProformaTable th:nth-child(1) {
     width: 52px;
 }
 
-#serviceProformaSection .proforma-items-wrap:last-of-type .proforma-items-table th:nth-child(2) {
+#materialProformaTable th:nth-child(2) {
     width: 68px;
 }
 
-#serviceProformaSection .proforma-items-wrap:last-of-type .proforma-items-table th:nth-child(4) {
+#materialProformaTable th:nth-child(4) {
     width: 96px;
 }
 
-#serviceProformaSection .proforma-items-wrap:last-of-type .proforma-items-table th:nth-child(5) {
+#materialProformaTable th:nth-child(5) {
     width: 115px;
 }
 
