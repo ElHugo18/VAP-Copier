@@ -1801,9 +1801,14 @@
     }
 }
 
+@page {
+    size: 210mm 297mm;
+    margin: 6mm;
+}
+
 @media print {
     @page {
-        size: A4 portrait;
+        size: 210mm 297mm;
         margin: 6mm;
     }
 
