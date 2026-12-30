@@ -183,9 +183,11 @@ export async function renderProformas(container) {
   container.querySelector('#addLine').addEventListener('click', addCatalogLine);
 
   container.querySelector('#printProforma').addEventListener('click', () => {
+    const clearPrintMode = () => dialog.classList.remove('print-mode');
     dialog.classList.add('print-mode');
+    window.addEventListener('afterprint', clearPrintMode, { once: true });
+    dialog.addEventListener('close', clearPrintMode, { once: true });
     window.print();
-    setTimeout(() => dialog.classList.remove('print-mode'), 600);
   });
 
   form.addEventListener('submit', async event => {
