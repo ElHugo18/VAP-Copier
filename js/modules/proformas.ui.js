@@ -145,12 +145,15 @@ export async function renderProformas(container) {
   drawServices();
   updateCatalogOptions();
 
+  let proformaNumeroManual = false;
+
   container.querySelector('#newProforma').addEventListener('click', () => {
     form.reset();
+    proformaNumeroManual = false;
     form.elements.id.value = '';
     form.elements.tipo.value = 'bienes';
-    form.elements.numero.value = `PRO-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`;
     form.elements.fecha_emision.value = today();
+    form.elements.numero.value = getNextProformaNumber(form.elements.fecha_emision.value);
     form.elements.fecha_vencimiento.value = '';
     form.elements.cliente_id.value = '';
     form.elements.cliente_nombre.value = 'CLIENTE GENERAL';
@@ -178,6 +181,13 @@ export async function renderProformas(container) {
   container.querySelector('#proformaFilter').addEventListener('change', drawProformas);
   form.elements.tipo.addEventListener('change', () => { syncType(); lineas = []; drawLines(); });
   form.elements.cliente_id.addEventListener('change', () => updateRecipient(true));
+  form.elements.numero.addEventListener('input', () => { proformaNumeroManual = true; });
+  form.elements.fecha_emision.addEventListener('change', () => {
+    if (!form.elements.id.value && !proformaNumeroManual) {
+      form.elements.numero.value = getNextProformaNumber(form.elements.fecha_emision.value);
+      updatePrintMeta();
+    }
+  });
   ['numero', 'fecha_emision', 'fecha_vencimiento'].forEach(name => form.elements[name].addEventListener('input', updatePrintMeta));
   ['fecha_emision', 'fecha_vencimiento'].forEach(name => form.elements[name].addEventListener('change', updatePrintMeta));
   container.querySelector('#addLine').addEventListener('click', addCatalogLine);
@@ -337,6 +347,15 @@ export async function renderProformas(container) {
       form.elements.cliente_direccion.value = client?.direccion || '';
       form.elements.cliente_ruc.value = String(client?.tipo_documento || '').toUpperCase() === 'RUC' ? (client?.documento || '') : '';
     }
+  }
+
+  function getNextProformaNumber(fechaEmision) {
+    const [year, month] = String(fechaEmision || today()).split('-');
+    const maxSeq = proformas.reduce((max, item) => {
+      const match = String(item.numero || '').trim().match(/^(\d+)-\d{6}$/);
+      return match ? Math.max(max, Number(match[1])) : max;
+    }, 0);
+    return `${String(maxSeq + 1).padStart(3, '0')}-${month}${year}`;
   }
 
   function updatePrintMeta() {

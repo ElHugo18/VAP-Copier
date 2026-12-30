@@ -45,7 +45,7 @@ export async function renderContadores(container) {
 
           <div class="document-services">VENTA Y ALQUILER DE COPIADORAS MULTIFUNCIONALES, VENTA DE EQUIPOS PARA OFICINA, VENTA DE REPUESTOS,<br>INSUMOS, SERVICIO TÉCNICO, SERVICIO DE FOTOCOPIAS E IMPRESIONES EN BLANCO Y NEGRO Y A TODO COLOR</div>
 
-          <div class="document-code"><strong id="documentCode">INFORME VAP COPIER EIRL</strong> <input class="document-number-input" name="numeroInforme" value="021-2026" aria-label="Número de informe"></div>
+          <div class="document-code"><strong id="documentCode">INFORME VAP COPIER EIRL</strong> <input class="document-number-input" name="numeroInforme" value="001-2026" aria-label="Número de informe"></div>
 
           <label class="counter-client-picker">Cliente del informe
             <select name="cliente_id" required>
@@ -296,7 +296,25 @@ export async function renderContadores(container) {
     form.elements.equipo_id.value = equipoSeleccionado?.id || '';
     form.elements.alquiler_equipo_id.value = equipoSeleccionado?.alquiler_actual?.id || '';
     form.elements.tarifa.value = '0.05';
+    if (!form.elements.id.value) {
+      form.elements.numeroInforme.value = getNextCounterNumber(cliente, form.elements.anio.value || new Date().getFullYear());
+    }
     updateDocumentText();
+  }
+
+  function getNextCounterNumber(cliente, anio) {
+    const year = String(anio || new Date().getFullYear()).trim();
+    const clientReports = informes.filter(informe => {
+      if (String(informe.anio || '') !== year) return false;
+      return cliente?.id
+        ? String(informe.cliente_id || informe.clienteId || '') === String(cliente.id)
+        : normalizeText(informe.clienteNombre) === normalizeText(cliente?.nombres);
+    });
+    const maxSeq = clientReports.reduce((max, informe) => {
+      const match = String(informe.numeroInforme || informe.codigo || '').trim().match(/^(\d+)(?:-|$)/);
+      return match ? Math.max(max, Number(match[1])) : max;
+    }, 0);
+    return `${String(maxSeq + 1).padStart(3, '0')}-${year}`;
   }
 
   function setRentalOptions(clienteId, preferredId = '', autoSelectSingle = true) {
