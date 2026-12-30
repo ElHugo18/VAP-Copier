@@ -74,7 +74,7 @@ export async function renderContadores(container) {
               <label>Marca:<input name="marca" value="Ricoh"></label>
               <label>Modelo:<input name="modelo" value="MP 2555"></label>
               <label>N° de serie:<input name="numeroSerie" placeholder="C298R900123"></label>
-              <label>MES:<input name="mesPrincipal" value="ABRIL"></label>
+              <label>MES:<select name="mesPrincipal" aria-label="Mes principal">${MESES.map(mes => `<option value="${mes}">${mes}</option>`).join('')}</select></label>
             </div>
           </div>
 
@@ -89,14 +89,14 @@ export async function renderContadores(container) {
 
           <div class="document-footer">
             <div>
-              <label>DE :<input name="pieNombre" value="VAP COPIER EIRL."></label>
-              <label>RUC:<input name="pieRuc" value="20614538768"></label>
-              <label>CCI:<input name="pieCci" value="011-263-000200462867-19"></label>
+              <label>DE :<span>VAP COPIER EIRL.</span></label>
+              <label>RUC:<span>20614538768</span></label>
+              <label>CCI:<span>011-263-000200462867-19</span></label>
             </div>
             <div>
-              <label>Dirección:<input name="pieDireccion" value="PJ. LOS CIPRESES MZ. G LT. 20 LOS CASTAÑOS."></label>
-              <label>Celular:<input name="pieCelular" value="974786081"></label>
-              <label>Email:<input name="pieEmail" value="vitochi1@hotmail.com"></label>
+              <label>Dirección:<span>PJ. LOS CIPRESES MZ. G LT. 20 LOS CASTAÑOS.</span></label>
+              <label>Celular:<span>974786081</span></label>
+              <label>Email:<span class="footer-email">vitochi1@hotmail.com</span></label>
             </div>
           </div>
         </div>
@@ -132,8 +132,7 @@ export async function renderContadores(container) {
   form.elements.cliente_id.addEventListener('change', () => applyClientDefaults({ usePreviousReport: true }));
   form.elements.equipo_id.addEventListener('change', fillFromRental);
   form.elements.area.addEventListener('input', updateDocumentText);
-  form.elements.mesPrincipal.addEventListener('input', () => {
-    form.elements.mesPrincipal.value = form.elements.mesPrincipal.value.toUpperCase();
+  form.elements.mesPrincipal.addEventListener('change', () => {
     form.elements.asuntoPrimera.value = `CONTADOR MENSUAL DE IMPRESIONES CONSUMIDAS EN EL MES DE ${String(form.elements.mesPrincipal.value).toUpperCase()}`;
     form.elements.asuntoSegunda.value = `EN LA OFICINA DE ${String(form.elements.area.value).toUpperCase()}.`;
     recalculateDocument();
@@ -157,6 +156,12 @@ export async function renderContadores(container) {
     }
     data.clienteNombre = selectedClient.nombres;
     data.cliente_id = selectedClient.id || null;
+    data.pieNombre = 'VAP COPIER EIRL.';
+    data.pieRuc = '20614538768';
+    data.pieCci = '011-263-000200462867-19';
+    data.pieDireccion = 'PJ. LOS CIPRESES MZ. G LT. 20 LOS CASTAÑOS.';
+    data.pieCelular = '974786081';
+    data.pieEmail = 'vitochi1@hotmail.com';
     const equipo = equipos.find(item => item.id === data.equipo_id);
     data.alquiler_equipo_id = equipo?.alquiler_actual?.id || null;
     if (!equipo) data.equipo_id = null;
@@ -281,12 +286,6 @@ export async function renderContadores(container) {
     form.elements.numeroSerie.value = equipoSeleccionado?.numero_serie || anterior?.numeroSerie || '';
     form.elements.equipo_id.value = equipoSeleccionado?.id || '';
     form.elements.alquiler_equipo_id.value = equipoSeleccionado?.alquiler_actual?.id || '';
-    form.elements.pieNombre.value = anterior?.pieNombre || 'VAP COPIER EIRL.';
-    form.elements.pieRuc.value = anterior?.pieRuc || '20614538768';
-    form.elements.pieCci.value = anterior?.pieCci || '011-263-000200462867-19';
-    form.elements.pieDireccion.value = anterior?.pieDireccion || 'PJ. LOS CIPRESES MZ. G LT. 20 LOS CASTAÑOS.';
-    form.elements.pieCelular.value = anterior?.pieCelular || '974786081';
-    form.elements.pieEmail.value = anterior?.pieEmail || 'vitochi1@hotmail.com';
     form.elements.tarifa.value = '0.05';
     updateDocumentText();
   }

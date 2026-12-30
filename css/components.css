@@ -621,6 +621,26 @@
 .machine-fields .client-selector { grid-column: span 2; }
 .machine-fields select { height: 34px; min-width: 0; border: 1px solid #aeb6c2; border-radius: 3px; padding: 4px 6px; }
 
+.machine-fields select[name="mesPrincipal"] {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 0;
+    border: 0;
+    border-radius: 0;
+    appearance: none;
+    background: transparent;
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.machine-fields select[name="mesPrincipal"]:focus {
+    outline: 1px dotted #9aa3af;
+}
+
 .counter-document .counter-table-wrap {
     margin-top: 18px;
 }
@@ -1074,6 +1094,15 @@
         font-size: 16px;
     }
 
+    #counterDialog .machine-fields select[name="mesPrincipal"] {
+        min-height: 44px;
+        padding: 8px 10px;
+        border: 1px solid #c5ccd5;
+        border-radius: 6px;
+        appearance: auto;
+        background: #fff;
+    }
+
     #counterDialog .counter-table-wrap {
         width: 100%;
         overflow-x: auto;
@@ -1107,6 +1136,12 @@
         width: 100%;
         min-width: 0;
         height: 38px;
+        font-size: 14px;
+    }
+
+    #counterDialog .document-footer label span {
+        display: block;
+        padding: 8px 4px;
         font-size: 14px;
     }
 
@@ -1255,9 +1290,26 @@
         gap: 4px;
     }
 
-    #counterDialog.print-mode .machine-fields input {
+    #counterDialog.print-mode .machine-fields input,
+    #counterDialog.print-mode .machine-fields select {
         height: 24px;
         font-size: 11px;
+    }
+
+    #counterDialog.print-mode .machine-fields select[name="mesPrincipal"] {
+        width: auto;
+        min-width: 0;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        appearance: none;
+        background: transparent;
+        color: #111;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
     }
 
     #counterDialog.print-mode .counter-table-wrap {
@@ -1322,4 +1374,17 @@
         background: transparent !important;
         box-shadow: none !important;
     }
+}
+
+.document-footer label span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #30394a;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.document-footer label .footer-email {
+    color: #1e78ff;
+    text-transform: lowercase;
 }
