@@ -1431,9 +1431,11 @@
 }
 
 .proforma-items-table {
+    width: 100%;
     min-width: 620px;
     border: 1px solid #777;
     font-size: 12px;
+    table-layout: fixed;
 }
 
 .proforma-items-table th {
@@ -1443,6 +1445,40 @@
     color: #fff;
     font-size: 10px;
     text-align: center;
+}
+
+#goodsProformaSection .proforma-items-table th:nth-child(1) {
+    width: 58px;
+}
+
+#goodsProformaSection .proforma-items-table th:nth-child(3),
+#goodsProformaSection .proforma-items-table th:nth-child(4) {
+    width: 115px;
+}
+
+#goodsProformaSection .proforma-items-table th:nth-child(5),
+#serviceProformaSection .proforma-items-table th.proforma-edit-only {
+    width: 40px;
+}
+
+#serviceProformaSection .proforma-items-wrap:first-of-type .proforma-items-table th:nth-child(2) {
+    width: 115px;
+}
+
+#serviceProformaSection .proforma-items-wrap:last-of-type .proforma-items-table th:nth-child(1) {
+    width: 52px;
+}
+
+#serviceProformaSection .proforma-items-wrap:last-of-type .proforma-items-table th:nth-child(2) {
+    width: 68px;
+}
+
+#serviceProformaSection .proforma-items-wrap:last-of-type .proforma-items-table th:nth-child(4) {
+    width: 96px;
+}
+
+#serviceProformaSection .proforma-items-wrap:last-of-type .proforma-items-table th:nth-child(5) {
+    width: 115px;
 }
 
 .proforma-items-table th,
@@ -1477,7 +1513,7 @@
 
 .proforma-items-table input {
     width: 100%;
-    min-width: 58px;
+    min-width: 44px;
     height: 36px;
     border: 1px solid #c5ccd5;
     border-radius: 4px;
@@ -1486,33 +1522,43 @@
     font-size: 13px;
 }
 
+.proforma-items-table input[data-field="cantidad"] {
+    min-width: 36px;
+    padding: 4px 2px;
+    text-align: center;
+}
+
 .proforma-items-table [data-field="descripcion"] {
-    min-width: 180px;
+    min-width: 140px;
 }
 
 .proforma-totals {
     display: grid;
-    width: min(350px, 100%);
-    gap: 6px;
-    margin: 14px 0 14px auto;
-    color: #30394a;
+    width: 100%;
+    margin: 12px 0 10px;
+    color: #111;
     font-size: 12px;
 }
 
-.proforma-totals div {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 5px 8px;
-    border-bottom: 1px solid #d5dbe3;
+.proforma-totals .proforma-total {
+    display: grid;
+    grid-template-columns: 1fr 115px;
+    align-items: center;
+    border: 1px solid #777;
+    background: #e8edf2;
+    font-size: 13px;
+    font-weight: 800;
 }
 
-.proforma-totals .proforma-total {
-    border-top: 2px solid #30394a;
-    border-bottom: 2px solid #30394a;
-    padding: 8px;
-    font-size: 14px;
-    font-weight: 800;
+.proforma-totals .proforma-total span {
+    padding: 7px 10px;
+    text-align: left;
+}
+
+.proforma-totals .proforma-total strong {
+    padding: 7px 6px;
+    border-left: 1px solid #777;
+    text-align: center;
 }
 
 .proforma-notes {
@@ -1959,6 +2005,10 @@
     #proformaDialog.print-mode .proforma-items-table th {
         height: 23px;
         padding: 3px 5px;
+        background: #e8edf2;
+        color: #111;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
         font-size: 8px;
     }
 
@@ -1989,19 +2039,21 @@
     }
 
     #proformaDialog.print-mode .proforma-totals {
-        width: 270px;
-        gap: 2px;
-        margin: 8px 0 8px auto;
+        width: 100%;
+        margin: 8px 0 6px;
         font-size: 9px;
     }
 
-    #proformaDialog.print-mode .proforma-totals div {
-        padding: 3px 6px;
+    #proformaDialog.print-mode .proforma-totals .proforma-total {
+        grid-template-columns: 1fr 115px;
+        font-size: 10px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
-    #proformaDialog.print-mode .proforma-totals .proforma-total {
+    #proformaDialog.print-mode .proforma-totals .proforma-total span,
+    #proformaDialog.print-mode .proforma-totals .proforma-total strong {
         padding: 5px 6px;
-        font-size: 11px;
     }
 
     #proformaDialog.print-mode .proforma-notes {
