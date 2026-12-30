@@ -5,6 +5,8 @@ const TABLES = {
   inventario: 'vap_copier_inventario',
   equipos: 'vap_copier_equipos',
   alquileres: 'vap_copier_alquileres_equipos',
+  servicios: 'vap_copier_servicios',
+  proformas: 'vap_copier_proformas',
   ventas: 'vap_copier_ventas',
   informes: 'vap_copier_contadores'
 };
@@ -65,6 +67,8 @@ function makeBackupData() {
     inventario: createIdMap(local.inventario, 'inventario'),
     equipos: createIdMap(local.equipos, 'equipos'),
     alquileres: createIdMap(local.alquileres, 'alquileres'),
+    servicios: createIdMap(local.servicios, 'servicios'),
+    proformas: createIdMap(local.proformas, 'proformas'),
     ventas: createIdMap(local.ventas, 'ventas'),
     informes: createIdMap(local.informes, 'informes')
   };
@@ -78,6 +82,17 @@ function makeBackupData() {
       id: mappedId(ids.alquileres, item.id),
       equipo_id: mappedId(ids.equipos, item.equipo_id),
       cliente_id: mappedId(ids.clientes, item.cliente_id)
+    })),
+    servicios: local.servicios.map(item => ({ ...item, id: mappedId(ids.servicios, item.id) })),
+    proformas: local.proformas.map(item => ({
+      ...item,
+      id: mappedId(ids.proformas, item.id),
+      cliente_id: mappedId(ids.clientes, item.cliente_id),
+      items: (item.items || []).map(line => ({
+        ...line,
+        producto_id: mappedId(ids.inventario, line.producto_id),
+        servicio_id: mappedId(ids.servicios, line.servicio_id)
+      }))
     })),
     ventas: local.ventas.map(item => ({
       ...item,
@@ -144,7 +159,8 @@ export class MigracionService {
     const data = backup.data;
     const order = [
       ['clientes', 'clientes'], ['inventario', 'inventario'], ['equipos', 'equipos'],
-      ['alquileres', 'alquileres_equipos'], ['ventas', 'ventas'], ['informes', 'informes_contadores']
+      ['servicios', 'servicios'], ['alquileres', 'alquileres_equipos'], ['ventas', 'ventas'],
+      ['informes', 'informes_contadores'], ['proformas', 'proformas']
     ];
     let imported = 0;
     for (const [key, table] of order) {

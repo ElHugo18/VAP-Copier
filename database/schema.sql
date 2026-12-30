@@ -55,6 +55,64 @@ create table if not exists ventas (
   total numeric(12,2) not null
 );
 
+create table if not exists servicios (
+  id uuid primary key default gen_random_uuid(),
+  codigo text unique not null,
+  nombre text not null,
+  descripcion text,
+  unidad text not null default 'Servicio',
+  precio numeric(12,2) not null default 0 check (precio >= 0),
+  activo boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists proformas (
+  id uuid primary key default gen_random_uuid(),
+  numero text unique not null,
+  tipo text not null check (tipo in ('bienes', 'servicios')),
+  cliente_id uuid references clientes(id) on delete set null,
+  cliente_nombre text not null default 'Cliente general',
+  cliente_direccion text,
+  cliente_ruc text,
+  equipo_nombre text,
+  equipo_marca text,
+  equipo_modelo text,
+  equipo_serie text,
+  fecha_emision date not null default current_date,
+  fecha_vencimiento date,
+  plazo_entrega text,
+  validez_dias integer,
+  validez_servicio text,
+  garantia text,
+  items jsonb not null default '[]'::jsonb check (jsonb_typeof(items) = 'array'),
+  subtotal numeric(12,2) not null default 0,
+  igv_rate numeric(5,4) not null default 0,
+  igv numeric(12,2) not null default 0,
+  total numeric(12,2) not null default 0,
+  estado text not null default 'emitida' check (estado in ('borrador', 'emitida', 'aceptada', 'rechazada', 'vencida', 'anulada')),
+  observaciones text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists proformas_fecha_idx on proformas (fecha_emision desc);
+create index if not exists proformas_cliente_idx on proformas (cliente_id);
+
+alter table proformas
+  add column if not exists cliente_direccion text,
+  add column if not exists cliente_ruc text,
+  add column if not exists equipo_nombre text,
+  add column if not exists equipo_marca text,
+  add column if not exists equipo_modelo text,
+  add column if not exists equipo_serie text,
+  add column if not exists plazo_entrega text,
+  add column if not exists validez_dias integer,
+  add column if not exists validez_servicio text,
+  add column if not exists garantia text;
+
+alter table proformas alter column igv_rate set default 0;
+
 create table if not exists informes_contadores (
   id uuid primary key default gen_random_uuid(),
   cliente_id uuid,
@@ -111,8 +169,10 @@ alter table equipos enable row level security;
 alter table alquileres_equipos enable row level security;
 alter table ventas enable row level security;
 alter table informes_contadores enable row level security;
+alter table servicios enable row level security;
+alter table proformas enable row level security;
 
-grant select, insert, update, delete on table inventario, clientes, equipos, alquileres_equipos, ventas, informes_contadores to authenticated;
+grant select, insert, update, delete on table inventario, clientes, equipos, alquileres_equipos, ventas, informes_contadores, servicios, proformas to authenticated;
 
 -- Aplicación para una sola organización: crear usuarios desde Supabase Auth y
 -- mantener desactivado el registro público de usuarios.
@@ -120,7 +180,7 @@ do $$
 declare
   target_table text;
 begin
-  foreach target_table in array array['inventario', 'clientes', 'equipos', 'alquileres_equipos', 'ventas', 'informes_contadores'] loop
+  foreach target_table in array array['inventario', 'clientes', 'equipos', 'alquileres_equipos', 'ventas', 'informes_contadores', 'servicios', 'proformas'] loop
     execute format('drop policy if exists authenticated_access on public.%I', target_table);
     execute format(
       'create policy authenticated_access on public.%I for all to authenticated using (true) with check (true)',

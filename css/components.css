@@ -1183,6 +1183,567 @@
     }
 }
 
+.proforma-page-heading {
+    gap: 16px;
+}
+
+.proforma-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.proforma-filter {
+    align-items: end;
+}
+
+.proforma-filter select {
+    min-width: 180px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 10px;
+    background: #fff;
+}
+
+.proforma-dialog {
+    width: min(980px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    border: 0;
+    border-radius: 12px;
+    padding: 0;
+    overflow: auto;
+    box-shadow: 0 24px 70px rgba(20, 32, 48, .25);
+}
+
+.proforma-dialog::backdrop,
+.services-dialog::backdrop {
+    background: rgba(23, 32, 51, .58);
+}
+
+.proforma-dialog form,
+.services-dialog form {
+    background: #fff;
+}
+
+.proforma-document {
+    width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 22px 42px 28px;
+    color: #111;
+    background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.proforma-title {
+    margin: 20px 0 16px;
+    text-align: center;
+    font-size: 19px;
+    letter-spacing: .3px;
+}
+
+.proforma-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #d5dbe3;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.proforma-controls label,
+.proforma-line-editor label {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+    color: #596476;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.proforma-controls input,
+.proforma-controls select,
+.proforma-line-editor select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    border: 1px solid #c7ced8;
+    border-radius: 6px;
+    padding: 0 9px;
+    background: #fff;
+    color: #111;
+    font-size: 14px;
+}
+
+.proforma-document-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 18px;
+    margin: 15px 0 12px;
+    color: #30394a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.proforma-recipient {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr .8fr;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #222;
+    color: #111;
+    font-size: 13px;
+}
+
+.proforma-recipient label,
+.proforma-equipment-fields label,
+.proforma-terms label {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+    color: #30394a;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.proforma-recipient input,
+.proforma-equipment-fields input,
+.proforma-terms input {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    border: 1px solid #c5ccd5;
+    border-radius: 4px;
+    padding: 4px 7px;
+    color: #111;
+    font: 700 12px Arial, Helvetica, sans-serif;
+    text-transform: uppercase;
+}
+
+.proforma-type-section {
+    min-width: 0;
+}
+
+.proforma-type-section > h3 {
+    margin: 16px 0 7px;
+    color: #30394a;
+    font-size: 11px;
+    text-align: center;
+}
+
+.proforma-equipment-fields {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    padding: 10px;
+    border: 1px solid #777;
+}
+
+.proforma-terms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 16px;
+    margin-top: 12px;
+    color: #30394a;
+}
+
+.proforma-terms > label:first-child {
+    grid-column: 1 / -1;
+}
+
+.proforma-terms textarea {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid #c5ccd5;
+    border-radius: 4px;
+    padding: 6px;
+    color: #111;
+    font: 12px/1.35 Arial, Helvetica, sans-serif;
+    resize: vertical;
+}
+
+.proforma-terms small {
+    margin-top: -3px;
+    color: #30394a;
+    font-size: 9px;
+}
+
+.proforma-amount-words {
+    margin: 8px 0;
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.proforma-signatures {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    margin: 18px 0 4px;
+    text-align: center;
+}
+
+.proforma-signatures > div {
+    display: grid;
+    width: 230px;
+    justify-items: center;
+    gap: 3px;
+}
+
+.proforma-signatures span {
+    width: 100%;
+    height: 34px;
+    border-bottom: 1px solid #111;
+}
+
+.proforma-signatures strong,
+.proforma-signatures small {
+    font-size: 9px;
+}
+
+.proforma-line-editor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 10px;
+    margin: 18px 0 10px;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.proforma-items-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.proforma-items-table {
+    min-width: 620px;
+    border: 1px solid #777;
+    font-size: 12px;
+}
+
+.proforma-items-table th {
+    height: 34px;
+    padding: 6px 8px;
+    background: #30394a;
+    color: #fff;
+    font-size: 10px;
+    text-align: center;
+}
+
+.proforma-items-table th,
+.proforma-items-table td {
+    border: 1px solid #777;
+}
+
+.proforma-items-table tfoot td {
+    background: #e8edf2;
+    font-weight: 800;
+}
+
+.proforma-items-table td {
+    padding: 7px;
+    vertical-align: middle;
+    text-align: center;
+}
+
+#goodsProformaItems td:nth-child(2),
+#laborProformaItems td:nth-child(1),
+#materialProformaItems td:nth-child(3) {
+    min-width: 210px;
+    text-align: left;
+}
+
+.proforma-items-table td small {
+    display: block;
+    margin-top: 3px;
+    color: #697386;
+    font-size: 10px;
+}
+
+.proforma-items-table input {
+    width: 100%;
+    min-width: 58px;
+    height: 36px;
+    border: 1px solid #c5ccd5;
+    border-radius: 4px;
+    padding: 4px 6px;
+    color: #111;
+    font-size: 13px;
+}
+
+.proforma-items-table [data-field="descripcion"] {
+    min-width: 180px;
+}
+
+.proforma-totals {
+    display: grid;
+    width: min(350px, 100%);
+    gap: 6px;
+    margin: 14px 0 14px auto;
+    color: #30394a;
+    font-size: 12px;
+}
+
+.proforma-totals div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 5px 8px;
+    border-bottom: 1px solid #d5dbe3;
+}
+
+.proforma-totals .proforma-total {
+    border-top: 2px solid #30394a;
+    border-bottom: 2px solid #30394a;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.proforma-notes {
+    display: grid;
+    gap: 6px;
+    margin-top: 18px;
+    color: #30394a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.proforma-notes textarea {
+    width: 100%;
+    min-height: 74px;
+    border: 1px solid #c5ccd5;
+    border-radius: 5px;
+    padding: 8px;
+    color: #111;
+    font: 13px/1.4 Arial, Helvetica, sans-serif;
+    resize: vertical;
+}
+
+.proforma-closing {
+    margin: 18px 0 0;
+    font-size: 13px;
+}
+
+.services-dialog {
+    width: min(850px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+}
+
+.services-dialog-content {
+    display: grid;
+    gap: 14px;
+    padding: 16px 20px 20px;
+}
+
+.service-editor-card {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.service-editor-card h3 {
+    margin: 15px 20px 0;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.service-form-grid {
+    padding: 14px 20px;
+}
+
+.service-form-grid .service-active-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.service-form-grid .service-active-toggle input {
+    width: 18px;
+    height: 18px;
+}
+
+.service-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 0 20px 16px;
+}
+
+@media (max-width: 760px) {
+    .proforma-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .proforma-page-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .proforma-page-actions button {
+        min-height: 42px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+
+    .proforma-dialog {
+        width: calc(100vw - 12px);
+        max-height: calc(100dvh - 12px);
+    }
+
+    .proforma-dialog .proforma-document {
+        padding: 14px 14px 20px;
+    }
+
+    .proforma-dialog .document-header {
+        height: 64px;
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, .8fr);
+        gap: 4px;
+    }
+
+    .proforma-dialog .header-konica,
+    .proforma-dialog .header-copy {
+        width: 100%;
+        max-width: 100%;
+        height: 42px;
+    }
+
+    .proforma-dialog .header-brands img {
+        width: 54px;
+        height: 21px;
+    }
+
+    .proforma-dialog .document-services {
+        font-size: 8px;
+        line-height: 1.2;
+    }
+
+    .proforma-title {
+        margin: 14px 0;
+        font-size: 16px;
+    }
+
+    .proforma-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        padding: 10px;
+    }
+
+    .proforma-controls label:first-child,
+    .proforma-controls label:nth-child(2) {
+        grid-column: 1 / -1;
+    }
+
+    .proforma-controls input,
+    .proforma-controls select,
+    .proforma-line-editor select {
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .proforma-document-meta {
+        justify-content: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .proforma-recipient {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .proforma-recipient input,
+    .proforma-equipment-fields input,
+    .proforma-terms input,
+    .proforma-terms textarea,
+    .proforma-items-table input,
+    .service-form-grid input {
+        min-height: 40px;
+        font-size: 16px;
+    }
+
+    .proforma-equipment-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .proforma-terms {
+        grid-template-columns: 1fr;
+    }
+
+    .proforma-terms > label:first-child {
+        grid-column: auto;
+    }
+
+    .proforma-signatures {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .proforma-dialog .document-footer {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .proforma-dialog .document-footer label {
+        font-size: 11px;
+    }
+
+    .proforma-line-editor {
+        grid-template-columns: 1fr;
+    }
+
+    .proforma-line-editor button {
+        min-height: 44px;
+    }
+
+    .proforma-dialog .modal-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 4;
+        flex-wrap: wrap;
+        padding: 9px 10px;
+        background: #fff;
+        box-shadow: 0 -5px 16px rgba(20, 32, 48, .1);
+    }
+
+    .proforma-dialog .modal-actions-right {
+        display: grid;
+        width: 100%;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+    }
+
+    .proforma-dialog .modal-actions-right .primary-button {
+        grid-column: 1 / -1;
+    }
+
+    .services-dialog {
+        width: calc(100vw - 16px);
+    }
+
+    .services-dialog-content {
+        padding: 12px;
+    }
+
+    .service-form-grid {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    .service-form-grid .span-2 {
+        grid-column: span 1;
+    }
+}
+
 @media print {
     @page {
         size: A4 portrait;
@@ -1195,6 +1756,11 @@
 
     #counterDialog.print-mode,
     #counterDialog.print-mode * {
+        visibility: visible !important;
+    }
+
+    #proformaDialog.print-mode,
+    #proformaDialog.print-mode * {
         visibility: visible !important;
     }
 
@@ -1215,6 +1781,237 @@
     #counterDialog.print-mode .counter-client-picker,
     #counterDialog.print-mode .equipment-report-picker {
         display: none !important;
+    }
+
+    #proformaDialog.print-mode {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        max-height: none;
+        height: auto;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    #proformaDialog.print-mode .modal-header,
+    #proformaDialog.print-mode .modal-actions,
+    #proformaDialog.print-mode .proforma-controls,
+    #proformaDialog.print-mode .proforma-line-editor,
+    #proformaDialog.print-mode .proforma-edit-only {
+        display: none !important;
+    }
+
+    #proformaDialog.print-mode .proforma-document {
+        width: 100%;
+        min-height: 278mm;
+        padding: 3mm 6mm 2mm;
+        display: flex;
+        flex-direction: column;
+        color: #111;
+    }
+
+    #proformaDialog.print-mode .document-header {
+        height: 62px;
+    }
+
+    #proformaDialog.print-mode .header-konica {
+        max-width: 105px;
+        height: 48px;
+    }
+
+    #proformaDialog.print-mode .header-copy {
+        width: 150px;
+        height: 48px;
+    }
+
+    #proformaDialog.print-mode .header-brands img {
+        width: 72px;
+        height: 24px;
+    }
+
+    #proformaDialog.print-mode .document-services {
+        font-size: 8px;
+        line-height: 1.15;
+    }
+
+    #proformaDialog.print-mode .proforma-title {
+        margin: 11px 0 8px;
+        font-size: 16px;
+    }
+
+    #proformaDialog.print-mode .proforma-document-meta {
+        margin: 7px 0;
+        font-size: 10px;
+    }
+
+    #proformaDialog.print-mode .proforma-recipient {
+        padding: 7px 0;
+        font-size: 11px;
+    }
+
+    #proformaDialog.print-mode .proforma-recipient label {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: baseline;
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    #proformaDialog.print-mode .proforma-recipient input,
+    #proformaDialog.print-mode .proforma-equipment-fields input,
+    #proformaDialog.print-mode .proforma-terms input,
+    #proformaDialog.print-mode .proforma-terms textarea {
+        height: auto;
+        min-height: 0;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        background: transparent;
+        color: #111;
+        font: 9px Arial, Helvetica, sans-serif;
+        resize: none;
+        overflow: visible;
+    }
+
+    #proformaDialog.print-mode .proforma-equipment-fields {
+        gap: 6px;
+        padding: 6px;
+    }
+
+    #proformaDialog.print-mode .proforma-equipment-fields label,
+    #proformaDialog.print-mode .proforma-terms label {
+        font-size: 8px;
+    }
+
+    #proformaDialog.print-mode .proforma-terms {
+        gap: 5px 12px;
+        margin-top: 6px;
+    }
+
+    #proformaDialog.print-mode .proforma-terms textarea {
+        min-height: 20px;
+    }
+
+    #proformaDialog.print-mode .proforma-amount-words {
+        margin: 5px 0;
+        font-size: 9px;
+    }
+
+    #proformaDialog.print-mode .proforma-signatures {
+        gap: 60px;
+        margin: 10px 0 2px;
+    }
+
+    #proformaDialog.print-mode .proforma-signatures span {
+        height: 28px;
+    }
+
+    #proformaDialog.print-mode .proforma-items-wrap {
+        overflow: visible;
+    }
+
+    #proformaDialog.print-mode .proforma-items-table {
+        min-width: 0;
+        font-size: 10px;
+    }
+
+    #proformaDialog.print-mode .proforma-items-table th {
+        height: 23px;
+        padding: 3px 5px;
+        font-size: 8px;
+    }
+
+    #proformaDialog.print-mode .proforma-items-table td {
+        padding: 4px 5px;
+        font-size: 9px;
+    }
+
+    #proformaDialog.print-mode .proforma-items-table input {
+        height: auto;
+        min-width: 0;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        background: transparent;
+        color: #111;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 9px;
+        text-align: inherit;
+    }
+
+    #proformaDialog.print-mode .proforma-items-table [data-field="descripcion"] {
+        min-width: 0;
+    }
+
+    #proformaDialog.print-mode .proforma-items-table td small {
+        font-size: 8px;
+    }
+
+    #proformaDialog.print-mode .proforma-totals {
+        width: 270px;
+        gap: 2px;
+        margin: 8px 0 8px auto;
+        font-size: 9px;
+    }
+
+    #proformaDialog.print-mode .proforma-totals div {
+        padding: 3px 6px;
+    }
+
+    #proformaDialog.print-mode .proforma-totals .proforma-total {
+        padding: 5px 6px;
+        font-size: 11px;
+    }
+
+    #proformaDialog.print-mode .proforma-notes {
+        margin-top: 8px;
+        font-size: 9px;
+    }
+
+    #proformaDialog.print-mode .proforma-notes textarea {
+        min-height: 36px;
+        height: 36px;
+        resize: none;
+        border: 0;
+        padding: 3px 0;
+        font-size: 9px;
+    }
+
+    #proformaDialog.print-mode .proforma-closing {
+        margin-top: 9px;
+        font-size: 10px;
+    }
+
+    #proformaDialog.print-mode .document-signature {
+        min-height: 66px;
+        flex: 0 0 66px;
+    }
+
+    #proformaDialog.print-mode .signature-space {
+        height: 42px;
+    }
+
+    #proformaDialog.print-mode .document-footer {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: auto;
+    }
+
+    #proformaDialog.print-mode .document-footer > div {
+        padding: 3px 5px;
+    }
+
+    #proformaDialog.print-mode .document-footer label {
+        grid-template-columns: auto 1fr;
+        gap: 4px;
+        font-size: 8px;
+    }
+
+    #proformaDialog.print-mode .document-footer label span {
+        font-size: 8px;
     }
 
     #counterDialog.print-mode .counter-document {

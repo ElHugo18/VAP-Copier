@@ -5,10 +5,12 @@ import { renderContadores } from './modules/contadores.ui.js';
 import { renderEquipos } from './modules/equipos.ui.js';
 import { apiService } from './services/api.service.js';
 import { migracionService } from './services/migracion.service.js';
+import { renderProformas } from './modules/proformas.ui.js';
 
 const routes = {
   inventario: { title: 'Inventario', render: renderInventario },
   ventas: { title: 'Ventas', render: renderVentas },
+  proformas: { title: 'Proformas', render: renderProformas },
   contadores: { title: 'Contadores', render: renderContadores },
   clientes: { title: 'Clientes', render: renderClientes },
   equipos: { title: 'Equipos', render: renderEquipos }
