@@ -15,6 +15,7 @@ const routes = {
 };
 
 const app = document.querySelector('#app');
+const appShell = document.querySelector('#appShell');
 const title = document.querySelector('#pageTitle');
 const sidebar = document.querySelector('#sidebar');
 const logoutButton = document.querySelector('#logoutButton');
@@ -22,9 +23,14 @@ const backupButton = document.querySelector('#backupButton');
 const importBackupButton = document.querySelector('#importBackupButton');
 const backupFileInput = document.querySelector('#backupFileInput');
 
+function setAuthMode(enabled) {
+  appShell.classList.toggle('auth-mode', enabled);
+}
+
 async function router() {
   await apiService.initialize();
   if (apiService.requireRemote && !apiService.configured) {
+    setAuthMode(true);
     sidebar.hidden = true;
     logoutButton.hidden = true;
     backupButton.hidden = true;
@@ -39,6 +45,7 @@ async function router() {
   }
 
   sidebar.hidden = false;
+  setAuthMode(false);
   logoutButton.hidden = !apiService.configured;
   backupButton.hidden = apiService.configured;
   importBackupButton.hidden = !apiService.configured;
@@ -57,6 +64,7 @@ async function router() {
 }
 
 function renderLogin(message = '') {
+  setAuthMode(true);
   sidebar.hidden = true;
   logoutButton.hidden = true;
   backupButton.hidden = true;

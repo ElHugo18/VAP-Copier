@@ -38,7 +38,7 @@
 
 .auth-panel {
     width: min(440px, 100%);
-    margin: clamp(24px, 8vh, 72px) auto;
+    margin: 0;
     padding: 28px;
 }
 
@@ -886,6 +886,22 @@
 
     .modal-header {
         padding: 16px;
+    }
+
+    .app-shell.auth-mode .page-container {
+        align-items: center;
+        padding: 16px;
+    }
+
+    .auth-panel {
+        width: 100%;
+        max-width: 440px;
+        padding: 22px 18px;
+    }
+
+    .auth-form input {
+        height: 46px;
+        font-size: 16px;
     }
 }
 
