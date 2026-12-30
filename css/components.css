@@ -1833,6 +1833,16 @@
         margin: 6mm;
     }
 
+    html,
+    body {
+        height: 260mm !important;
+        max-height: 260mm !important;
+        overflow: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
     body * {
         visibility: hidden !important;
     }
@@ -1889,7 +1899,7 @@
 
     #proformaDialog.print-mode .proforma-document {
         width: 100%;
-        min-height: 274mm;
+        min-height: 260mm;
         padding: 2mm 5mm 2mm;
         display: flex;
         flex-direction: column;
@@ -2159,7 +2169,7 @@
     #counterDialog.print-mode .counter-document {
         padding: 3mm 6mm 2mm;
         width: 100%;
-        min-height: 278mm;
+        min-height: 260mm;
         display: flex;
         flex-direction: column;
     }
