@@ -148,10 +148,8 @@ export async function renderContadores(container) {
   form.elements.anio.addEventListener('input', updateDocumentText);
 
   container.querySelector('#printCounter').addEventListener('click', () => {
-    const clearPrintMode = () => dialog.classList.remove('print-mode');
     dialog.classList.add('print-mode');
-    window.addEventListener('afterprint', clearPrintMode, { once: true });
-    dialog.addEventListener('close', clearPrintMode, { once: true });
+    dialog.addEventListener('close', () => dialog.classList.remove('print-mode'), { once: true });
     window.print();
   });
 

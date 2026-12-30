@@ -1868,8 +1868,8 @@
 
     #proformaDialog.print-mode .proforma-document {
         width: 100%;
-        min-height: 278mm;
-        padding: 3mm 6mm 2mm;
+        min-height: 274mm;
+        padding: 2mm 5mm 2mm;
         display: flex;
         flex-direction: column;
         color: #111;
@@ -1900,18 +1900,22 @@
     }
 
     #proformaDialog.print-mode .proforma-title {
-        margin: 11px 0 8px;
-        font-size: 16px;
+        margin: 8px 0 6px;
+        font-size: 15px;
     }
 
     #proformaDialog.print-mode .proforma-document-meta {
-        margin: 7px 0;
-        font-size: 10px;
+        flex-direction: row;
+        justify-content: space-between;
+        margin: 4px 0;
+        font-size: 9px;
     }
 
     #proformaDialog.print-mode .proforma-recipient {
-        padding: 7px 0;
-        font-size: 11px;
+        grid-template-columns: 1.2fr 1.2fr .8fr;
+        gap: 10px;
+        padding: 5px 0;
+        font-size: 10px;
     }
 
     #proformaDialog.print-mode .proforma-recipient label {
@@ -1945,8 +1949,14 @@
     }
 
     #proformaDialog.print-mode .proforma-equipment-fields {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 6px;
-        padding: 6px;
+        padding: 5px;
+    }
+
+    #proformaDialog.print-mode .proforma-type-section > h3 {
+        margin: 8px 0 4px;
+        font-size: 10px;
     }
 
     #proformaDialog.print-mode .proforma-equipment-fields label,
@@ -1991,12 +2001,14 @@
     }
 
     #proformaDialog.print-mode .proforma-signatures {
+        flex-direction: row;
+        justify-content: center;
         gap: 60px;
-        margin: 18px 0 16px;
+        margin: 10px 0 8px;
     }
 
     #proformaDialog.print-mode .proforma-signatures span {
-        height: 85px;
+        height: 70px;
     }
 
     #proformaDialog.print-mode .proforma-items-wrap {
@@ -2077,7 +2089,7 @@
     }
 
     #proformaDialog.print-mode .proforma-closing {
-        margin-top: 18px;
+        margin-top: 10px;
         font-size: 10px;
     }
 
