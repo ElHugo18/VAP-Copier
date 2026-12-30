@@ -21,6 +21,11 @@ export async function renderContadores(container) {
 
     <section class="panel">
       <div class="panel-header"><div><h2>Contadores mensuales</h2><p>Alquiler de fotocopiadoras por consumo</p></div><button class="primary-button" id="newCounter">＋ Nuevo informe</button></div>
+      <div class="toolbar">
+        <label class="search-field"><span>⌕</span><input id="counterSearch" placeholder="Buscar por cliente, área, equipo, serie o N°"></label>
+        <select id="counterYearFilter" class="select-field" aria-label="Filtrar por año"><option value="">Todos los años</option></select>
+        <select id="counterMonthFilter" class="select-field" aria-label="Filtrar por mes"><option value="">Todos los meses</option>${MESES.map(mes => `<option value="${mes}">${mes}</option>`).join('')}</select>
+      </div>
       <div class="table-wrap"><table><thead><tr><th>Hospital / Cliente</th><th>Área</th><th>Equipo</th><th>Año</th><th>Consumo</th><th>Importe</th><th></th></tr></thead><tbody id="counterRows"></tbody></table></div>
     </section>
 
@@ -104,7 +109,7 @@ export async function renderContadores(container) {
       </form>
     </dialog>`;
 
-  updateSummary(); drawRows();
+  updateYearFilterOptions(); updateSummary(); drawRows();
   const dialog = container.querySelector('#counterDialog');
   const form = container.querySelector('#counterForm');
   const monthSelect = form.elements.mesPrincipal;
@@ -126,6 +131,9 @@ export async function renderContadores(container) {
     dialog.showModal();
   });
 
+  container.querySelector('#counterSearch').addEventListener('input', drawRows);
+  container.querySelector('#counterYearFilter').addEventListener('change', drawRows);
+  container.querySelector('#counterMonthFilter').addEventListener('change', drawRows);
   container.querySelector('#closeCounter').addEventListener('click', () => dialog.close());
   container.querySelector('#cancelCounter').addEventListener('click', () => dialog.close());
 
@@ -180,7 +188,7 @@ export async function renderContadores(container) {
       showToast('Complete el contador inicial y final del mes principal', true); return;
     }
     await contadorService.guardar(data);
-    dialog.close(); informes = await contadorService.listar(); updateSummary(); drawRows(); showToast('Informe de contadores guardado');
+    dialog.close(); informes = await contadorService.listar(); updateYearFilterOptions(); updateSummary(); drawRows(); showToast('Informe de contadores guardado');
   });
 
   function renderMonthRows(meses) {
@@ -314,11 +322,40 @@ export async function renderContadores(container) {
     updateDocumentText();
   }
 
+  function updateYearFilterOptions() {
+    const select = container.querySelector('#counterYearFilter');
+    const selected = select.value;
+    const years = [...new Set(informes.map(item => String(item.anio || '').trim()).filter(Boolean))].sort((a, b) => Number(b) - Number(a));
+    select.innerHTML = `<option value="">Todos los años</option>${years.map(year => `<option value="${escapeHtml(year)}">${escapeHtml(year)}</option>`).join('')}`;
+    if (years.includes(selected)) select.value = selected;
+  }
+
   function drawRows() {
-    container.querySelector('#counterRows').innerHTML = informes.length ? informes.map(informe => {
+    const query = normalizeText(container.querySelector('#counterSearch')?.value);
+    const year = container.querySelector('#counterYearFilter')?.value || '';
+    const month = container.querySelector('#counterMonthFilter')?.value || '';
+    const filtered = informes.filter(informe => {
+      if (year && String(informe.anio || '') !== year) return false;
+      if (month && String(informe.mesPrincipal || '').toUpperCase() !== month) return false;
+      if (!query) return true;
+      const haystack = normalizeText([
+        informe.clienteNombre,
+        informe.area,
+        informe.marca,
+        informe.modelo,
+        informe.numeroSerie,
+        informe.numeroInforme,
+        informe.codigo,
+        informe.mesPrincipal,
+        informe.anio
+      ].join(' '));
+      return haystack.includes(query);
+    });
+    const emptyMessage = informes.length ? 'No se encontraron informes con esos filtros' : 'Aún no hay informes de contadores';
+    container.querySelector('#counterRows').innerHTML = filtered.length ? filtered.map(informe => {
       const totals = contadorService.calcularTotales(informe);
       return `<tr><td><strong>${escapeHtml(informe.clienteNombre)}</strong></td><td>${escapeHtml(informe.area)}</td><td>${escapeHtml(informe.marca)} ${escapeHtml(informe.modelo)}</td><td>${escapeHtml(informe.anio)}</td><td>${totals.total}</td><td>S/ ${totals.importe.toFixed(2)}</td><td><div class="table-row-actions"><button class="row-action open-counter" data-id="${informe.id}" title="Abrir informe">•••</button><button class="row-action delete-counter" data-id="${informe.id}" title="Eliminar informe">×</button></div></td></tr>`;
-    }).join('') : '<tr><td colspan="7"><div class="empty-state">Aún no hay informes de contadores</div></td></tr>';
+    }).join('') : `<tr><td colspan="7"><div class="empty-state">${emptyMessage}</div></td></tr>`;
     container.querySelectorAll('.open-counter').forEach(button => button.addEventListener('click', () => openInforme(button.dataset.id)));
     container.querySelectorAll('.delete-counter').forEach(button => button.addEventListener('click', () => eliminarInforme(button.dataset.id)));
   }
@@ -377,7 +414,7 @@ export async function renderContadores(container) {
       await contadorService.eliminar(id);
       if (dialog.open) dialog.close();
       informes = await contadorService.listar();
-      updateSummary(); drawRows();
+      updateYearFilterOptions(); updateSummary(); drawRows();
       showToast('Informe eliminado correctamente');
     } catch (error) {
       showToast(error.message || 'No se pudo eliminar el informe', true);

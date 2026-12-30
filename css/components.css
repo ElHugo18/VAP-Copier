@@ -1383,20 +1383,20 @@
     display: flex;
     justify-content: center;
     gap: 70px;
-    margin: 18px 0 4px;
+    margin: 22px 0 18px;
     text-align: center;
 }
 
 .proforma-signatures > div {
     display: grid;
-    width: 230px;
+    width: 250px;
     justify-items: center;
-    gap: 3px;
+    gap: 4px;
 }
 
 .proforma-signatures span {
     width: 100%;
-    height: 34px;
+    height: 72px;
     border-bottom: 1px solid #111;
 }
 
@@ -1902,11 +1902,11 @@
 
     #proformaDialog.print-mode .proforma-signatures {
         gap: 60px;
-        margin: 10px 0 2px;
+        margin: 18px 0 16px;
     }
 
     #proformaDialog.print-mode .proforma-signatures span {
-        height: 28px;
+        height: 85px;
     }
 
     #proformaDialog.print-mode .proforma-items-wrap {
@@ -1981,7 +1981,7 @@
     }
 
     #proformaDialog.print-mode .proforma-closing {
-        margin-top: 9px;
+        margin-top: 18px;
         font-size: 10px;
     }
 

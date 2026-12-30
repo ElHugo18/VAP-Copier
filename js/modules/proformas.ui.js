@@ -4,6 +4,7 @@ import { proformaService } from '../services/proforma.service.js';
 import { servicioService } from '../services/servicio.service.js';
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
+const normalizeText = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 const money = value => `S/ ${Number(value || 0).toFixed(2)}`;
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -18,7 +19,10 @@ export async function renderProformas(container) {
         <div><h2>Proformas</h2><p>Prepara cotizaciones de bienes y servicios sin afectar el stock.</p></div>
         <div class="proforma-page-actions"><button class="secondary-button" id="manageServices">Administrar servicios</button><button class="primary-button" id="newProforma">＋ Nueva proforma</button></div>
       </div>
-      <div class="toolbar proforma-filter"><label class="field-label">Tipo<select id="proformaFilter"><option value="">Todos</option><option value="bienes">Bienes</option><option value="servicios">Servicios</option></select></label></div>
+      <div class="toolbar">
+        <label class="search-field"><span>⌕</span><input id="proformaSearch" placeholder="Buscar por número, cliente, RUC o fecha"></label>
+        <select id="proformaFilter" class="select-field" aria-label="Filtrar por tipo"><option value="">Todos los tipos</option><option value="bienes">Bienes</option><option value="servicios">Servicios</option></select>
+      </div>
       <div class="table-wrap"><table><thead><tr><th>Número</th><th>Tipo</th><th>Cliente</th><th>Fecha</th><th>Vigencia</th><th>Total</th><th></th></tr></thead><tbody id="proformaRows"></tbody></table></div>
     </section>
 
@@ -81,6 +85,7 @@ export async function renderProformas(container) {
               <tfoot><tr><td colspan="4"><strong>TOTAL S/.</strong></td><td><strong id="materialProformaSubtotal">S/ 0.00</strong></td><td class="proforma-edit-only"></td></tr></tfoot>
             </table></div>
           </section>
+          </div>
           <div class="proforma-totals">
             <div class="proforma-total"><span id="proformaTotalLabel">TOTAL S/.</span><strong id="proformaTotal">S/ 0.00</strong></div>
           </div>
@@ -169,6 +174,7 @@ export async function renderProformas(container) {
   container.querySelector('#manageServices').addEventListener('click', () => serviceDialog.showModal());
   container.querySelector('#closeServices').addEventListener('click', () => serviceDialog.close());
   container.querySelector('#resetService').addEventListener('click', resetServiceForm);
+  container.querySelector('#proformaSearch').addEventListener('input', drawProformas);
   container.querySelector('#proformaFilter').addEventListener('change', drawProformas);
   form.elements.tipo.addEventListener('change', () => { syncType(); lineas = []; drawLines(); });
   form.elements.cliente_id.addEventListener('change', () => updateRecipient(true));
@@ -343,13 +349,30 @@ export async function renderProformas(container) {
   }
 
   function drawProformas() {
+    const query = normalizeText(container.querySelector('#proformaSearch')?.value);
     const filter = container.querySelector('#proformaFilter').value;
-    const filtered = filter ? proformas.filter(item => item.tipo === filter) : proformas;
+    const filtered = proformas.filter(item => {
+      if (filter && item.tipo !== filter) return false;
+      if (!query) return true;
+      const haystack = normalizeText([
+        item.numero,
+        item.cliente_nombre,
+        item.cliente_ruc,
+        item.fecha_emision,
+        item.equipo_nombre,
+        item.equipo_marca,
+        item.equipo_modelo,
+        item.equipo_serie,
+        ...(item.items || []).map(line => line.descripcion)
+      ].join(' '));
+      return haystack.includes(query);
+    });
+    const emptyMessage = proformas.length ? 'No se encontraron proformas con esos filtros' : 'Aún no hay proformas registradas';
     container.querySelector('#proformaRows').innerHTML = filtered.length ? filtered.map(item => `<tr>
       <td><strong>${escapeHtml(item.numero)}</strong></td><td>${item.tipo === 'servicios' ? 'Servicios' : 'Bienes'}</td>
       <td>${escapeHtml(item.cliente_nombre)}</td><td>${escapeHtml(item.fecha_emision)}</td><td>${escapeHtml(item.fecha_vencimiento || '—')}</td>
       <td><strong>${money(item.total)}</strong></td><td><div class="table-row-actions"><button type="button" class="row-action open-proforma" data-id="${escapeHtml(item.id)}" title="Editar / imprimir">•••</button><button type="button" class="row-action delete-proforma" data-id="${escapeHtml(item.id)}" title="Eliminar">×</button></div></td>
-    </tr>`).join('') : '<tr><td colspan="7"><div class="empty-state">Aún no hay proformas registradas</div></td></tr>';
+    </tr>`).join('') : `<tr><td colspan="7"><div class="empty-state">${emptyMessage}</div></td></tr>`;
     container.querySelectorAll('.open-proforma').forEach(button => button.addEventListener('click', () => openProforma(button.dataset.id)));
     container.querySelectorAll('.delete-proforma').forEach(button => button.addEventListener('click', () => deleteProforma(button.dataset.id)));
   }
