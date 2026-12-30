@@ -93,7 +93,7 @@ export async function renderProformas(container) {
           <div class="proforma-terms">
             <label>OBSERVACIONES<textarea name="observaciones" rows="2" placeholder="Condiciones u observaciones"></textarea></label>
             <label>PLAZO DE ENTREGA<input name="plazo_entrega" placeholder="07 días"></label>
-            <label class="goods-term">VALIDEZ DE LA PROFORMA<input name="validez_dias" type="number" min="1" value="30"><small>DÍAS</small></label>
+            <label class="goods-term">VALIDEZ DE LA PROFORMA<span class="inline-term-value"><input name="validez_dias" type="number" min="1" value="30"><small>DÍAS</small></span></label>
             <label class="service-term">VALIDEZ DE PROFORMA<input name="validez_servicio" placeholder="30 días"></label>
             <label class="service-term">GARANTÍA<input name="garantia" placeholder="90 días"></label>
           </div>

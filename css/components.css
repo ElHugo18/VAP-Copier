@@ -1367,10 +1367,20 @@
     resize: vertical;
 }
 
+.proforma-terms .inline-term-value {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.proforma-terms .inline-term-value input {
+    width: 72px;
+}
+
 .proforma-terms small {
-    margin-top: -3px;
     color: #30394a;
-    font-size: 9px;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .proforma-amount-words {
@@ -1576,7 +1586,7 @@
     padding: 0 20px 16px;
 }
 
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
     .proforma-page-heading {
         align-items: flex-start;
         flex-direction: column;
@@ -1871,9 +1881,15 @@
         padding: 0;
         background: transparent;
         color: #111;
-        font: 9px Arial, Helvetica, sans-serif;
+        font: 700 9px/1.35 Arial, Helvetica, sans-serif;
+        text-transform: uppercase;
         resize: none;
         overflow: visible;
+    }
+
+    #proformaDialog.print-mode input::placeholder,
+    #proformaDialog.print-mode textarea::placeholder {
+        color: transparent !important;
     }
 
     #proformaDialog.print-mode .proforma-equipment-fields {
@@ -1883,16 +1899,38 @@
 
     #proformaDialog.print-mode .proforma-equipment-fields label,
     #proformaDialog.print-mode .proforma-terms label {
+        font-family: Arial, Helvetica, sans-serif;
         font-size: 8px;
+        font-weight: 800;
+        color: #30394a;
     }
 
     #proformaDialog.print-mode .proforma-terms {
-        gap: 5px 12px;
-        margin-top: 6px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 14px;
+        margin-top: 8px;
+        padding: 6px 8px;
+        border: 1px solid #777;
+    }
+
+    #proformaDialog.print-mode .proforma-terms .inline-term-value {
+        gap: 4px;
+    }
+
+    #proformaDialog.print-mode .proforma-terms .inline-term-value input {
+        width: auto;
+        max-width: 34px;
+    }
+
+    #proformaDialog.print-mode .proforma-terms small {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 9px;
+        font-weight: 700;
+        color: #111;
     }
 
     #proformaDialog.print-mode .proforma-terms textarea {
-        min-height: 20px;
+        min-height: 16px;
     }
 
     #proformaDialog.print-mode .proforma-amount-words {
