@@ -1,4 +1,5 @@
 import { ENV } from '../config/env.js';
+import { apiService } from './api.service.js';
 
 // Consultas DNI (RENIEC) y RUC (SUNAT)
 export class DocumentoService {
@@ -9,7 +10,11 @@ export class DocumentoService {
 
     const baseUrl = tipo === 'dni' ? ENV.RENIEC_PROXY_URL : ENV.SUNAT_PROXY_URL;
     if (baseUrl) {
-      const response = await fetch(`${baseUrl}/${limpio}`);
+      await apiService.initialize();
+      const headers = apiService.session?.access_token
+        ? { Authorization: `Bearer ${apiService.session.access_token}` }
+        : {};
+      const response = await fetch(`${baseUrl}/${limpio}`, { headers });
       if (!response.ok) {
         let message = 'No se encontró información para el documento';
         try {
