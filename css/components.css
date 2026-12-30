@@ -689,6 +689,15 @@
     height: 45px;
 }
 
+.counter-signature-image {
+    display: block;
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+    margin-top: 4px;
+    object-fit: contain;
+}
+
 .document-observations {
     margin-top: 10px;
 }
@@ -2276,8 +2285,14 @@
 
     #counterDialog.print-mode .document-signature {
         min-height: 68px;
-        flex: 0 0 68px;
+        flex: 0 0 auto;
         font-size: 10px;
+    }
+
+    #counterDialog.print-mode .counter-signature-image {
+        width: 170px;
+        height: auto;
+        margin-top: 2px;
     }
 
     #counterDialog.print-mode .signature-space {

@@ -90,7 +90,7 @@ export async function renderContadores(container) {
           </table></div>
 
           <p class="document-closing"><strong>Es todo cuanto informo a Ud. para su conocimiento y fines.</strong></p>
-          <div class="document-signature"><strong>Atentamente,</strong><div class="signature-space"></div></div>
+          <div class="document-signature"><strong>Atentamente,</strong><img class="counter-signature-image" src="doc-assets/firma.jpeg" alt="Firma Gisela Alvarez Reaño"></div>
 
           <div class="document-footer">
             <div>
