@@ -98,7 +98,7 @@ export async function renderProformas(container) {
             <label class="service-term">GARANTÍA<input name="garantia" placeholder="90 días"></label>
           </div>
           <p class="proforma-closing"><strong>Atentamente,</strong></p>
-          <div class="proforma-signatures"><div><span></span><strong id="proformaSignerName">GISELA ALVAREZ REAÑO</strong><small id="proformaSignerRole">REPRESENTANTE VAP COPIER</small></div><div class="service-term"><span></span><strong>FIRMA Y SELLO DEL CLIENTE</strong></div></div>
+          <div class="proforma-signatures"><div><img id="proformaSignerImage" class="proforma-signature-image goods-term" src="doc-assets/firma.jpeg" alt="Firma Gisela Alvarez Reaño"><span class="service-term"></span><strong id="proformaSignerName" class="service-term">FIRMA DEL REPRESENTANTE TÉCNICO</strong></div><div class="service-term"><span></span><strong>FIRMA Y SELLO DEL CLIENTE</strong></div></div>
           <div class="document-footer">
             <div>
               <label>DE :<span>VAP COPIER EIRL.</span></label>
@@ -224,8 +224,6 @@ export async function renderProformas(container) {
     container.querySelector('#goodsProformaSection').hidden = isService;
     container.querySelector('#serviceProformaSection').hidden = !isService;
     container.querySelector('.proforma-totals').hidden = !isService;
-    container.querySelector('#proformaSignerName').textContent = isService ? 'FIRMA DEL REPRESENTANTE TÉCNICO' : 'GISELA ALVAREZ REAÑO';
-    container.querySelector('#proformaSignerRole').textContent = isService ? '' : 'REPRESENTANTE VAP COPIER EIRL';
     container.querySelectorAll('.service-term').forEach(element => { element.hidden = !isService; });
     container.querySelectorAll('.goods-term').forEach(element => { element.hidden = isService; });
     container.querySelector('#proformaTotalLabel').textContent = isService ? 'COSTO TOTAL DEL SERVICIO A TODO COSTO S/.' : 'TOTAL S/.';

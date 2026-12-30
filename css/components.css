@@ -1415,6 +1415,18 @@
     font-size: 9px;
 }
 
+.proforma-signature-image {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.proforma-signature-image[hidden] {
+    display: none;
+}
+
 .proforma-line-editor {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -2014,6 +2026,11 @@
     #proformaDialog.print-mode .proforma-signatures strong,
     #proformaDialog.print-mode .proforma-signatures small {
         font-size: 10px;
+    }
+
+    #proformaDialog.print-mode .proforma-signature-image {
+        width: 195px;
+        height: auto;
     }
 
     #proformaDialog.print-mode .proforma-items-wrap {
