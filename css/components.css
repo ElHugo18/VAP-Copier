@@ -624,10 +624,10 @@
 .machine-fields select[name="mesPrincipal"] {
     width: 100%;
     min-width: 0;
-    padding: 4px 0;
+    padding: 4px 16px 4px 0;
     border: 0;
     border-radius: 0;
-    appearance: none;
+    appearance: auto;
     background: transparent;
     color: #111;
     font-family: Arial, Helvetica, sans-serif;
