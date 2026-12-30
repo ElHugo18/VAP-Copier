@@ -33,7 +33,7 @@ export async function renderProformas(container) {
         <article class="proforma-document">
           <div class="document-header">
             <img class="header-logo header-konica" src="doc-assets/image1.jpeg" alt="Konica Minolta">
-            <img class="header-logo header-copy" src="doc-assets/image2.jpeg" alt="Copy Market">
+            <img class="header-logo header-copy" src="doc-assets/image2.jpeg" alt="VAP Copier EIRL">
             <div class="header-brands"><img src="doc-assets/image3.jpeg" alt="Ricoh"><img src="doc-assets/image4.png" alt="Kyocera"></div>
           </div>
           <div class="document-services">VENTA Y ALQUILER DE COPIADORAS MULTIFUNCIONALES, VENTA DE EQUIPOS PARA OFICINA, VENTA DE REPUESTOS,<br>INSUMOS, SERVICIO TÉCNICO, SERVICIO DE FOTOCOPIAS E IMPRESIONES EN BLANCO Y NEGRO Y A TODO COLOR</div>
@@ -225,7 +225,7 @@ export async function renderProformas(container) {
     container.querySelector('#serviceProformaSection').hidden = !isService;
     container.querySelector('.proforma-totals').hidden = !isService;
     container.querySelector('#proformaSignerName').textContent = isService ? 'FIRMA DEL REPRESENTANTE TÉCNICO' : 'GISELA ALVAREZ REAÑO';
-    container.querySelector('#proformaSignerRole').textContent = isService ? '' : 'REPRESENTANTE VAP COPIER';
+    container.querySelector('#proformaSignerRole').textContent = isService ? '' : 'REPRESENTANTE VAP COPIER EIRL';
     container.querySelectorAll('.service-term').forEach(element => { element.hidden = !isService; });
     container.querySelectorAll('.goods-term').forEach(element => { element.hidden = isService; });
     container.querySelector('#proformaTotalLabel').textContent = isService ? 'COSTO TOTAL DEL SERVICIO A TODO COSTO S/.' : 'TOTAL S/.';
