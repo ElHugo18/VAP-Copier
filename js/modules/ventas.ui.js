@@ -105,14 +105,15 @@ export async function renderVentas(container) {
 
   container.querySelector('#voidBoleta').addEventListener('click', async () => {
     if (!activeBoleta || activeBoleta.estado === 'anulada') return;
-    if (!confirm(`¿Anular la boleta ${activeBoleta.numero}? Se conservará el correlativo en el historial para el contador.`)) return;
+    if (!confirm(`¿Anular la boleta ${activeBoleta.numero}? Se revertirá el stock y se conservará el correlativo para el contador.`)) return;
     try {
       await ventaService.anular(activeBoleta.id);
-      ventas = await ventaService.listar();
+      [productos, ventas] = await Promise.all([inventarioService.listar(), ventaService.listar()]);
+      drawProducts(productos);
       drawHistory();
       const updated = ventas.find(v => v.id === activeBoleta.id);
       if (updated) openBoleta(updated);
-      showToast(`Boleta ${activeBoleta.numero} anulada`);
+      showToast(`Boleta ${activeBoleta.numero} anulada y stock restaurado`);
     } catch (error) { showToast(error.message || 'No se pudo anular la boleta', true); }
   });
 

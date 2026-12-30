@@ -55,13 +55,18 @@ export class VentaService {
 
   async anular(id) {
     if (apiService.configured) {
-      const result = await apiService.put('ventas', id, { estado: 'anulada' });
+      const result = await apiService.rpc('anular_venta', { p_venta_id: id });
       return result?.[0];
     }
     const ventas = await this.listar();
     const target = ventas.find(item => item.id === id);
-    if (target) target.estado = 'anulada';
+    if (!target) throw new Error('Boleta no encontrada');
+    if (target.estado === 'anulada') throw new Error('La boleta ya está anulada');
+    target.estado = 'anulada';
     localStorage.setItem(STORAGE_KEY, JSON.stringify(ventas));
+    for (const item of target.items || []) {
+      await inventarioService.actualizarStock(item.id, Number(item.cantidad));
+    }
     return target;
   }
 

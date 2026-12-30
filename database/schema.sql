@@ -258,3 +258,43 @@ $$;
 
 revoke all on function public.registrar_venta(jsonb, jsonb, text) from public;
 grant execute on function public.registrar_venta(jsonb, jsonb, text) to authenticated;
+
+create or replace function public.anular_venta(p_venta_id uuid)
+returns setof public.ventas
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+  venta public.ventas%rowtype;
+  item jsonb;
+  item_id uuid;
+  cantidad integer;
+begin
+  select * into venta from public.ventas where id = p_venta_id for update;
+  if not found then
+    raise exception 'Boleta no encontrada';
+  end if;
+  if venta.estado = 'anulada' then
+    raise exception 'La boleta ya está anulada';
+  end if;
+
+  for item in select value from jsonb_array_elements(venta.items) loop
+    item_id := nullif(item->>'id', '')::uuid;
+    cantidad := nullif(item->>'cantidad', '')::integer;
+    if item_id is not null and cantidad is not null and cantidad > 0 then
+      update public.inventario set stock = stock + cantidad where id = item_id;
+    end if;
+  end loop;
+
+  update public.ventas
+  set estado = 'anulada'
+  where id = p_venta_id
+  returning * into venta;
+
+  return next venta;
+end;
+$$;
+
+revoke all on function public.anular_venta(uuid) from public;
+grant execute on function public.anular_venta(uuid) to authenticated;
