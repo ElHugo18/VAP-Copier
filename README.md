@@ -116,6 +116,8 @@ Ejecute `database/schema.sql`. Para desarrollo local se pueden definir `SUPABASE
 
 En un alojamiento Node, configure `SUPABASE_URL`, `SUPABASE_ANON_KEY` y `REQUIRE_REMOTE_DATA=true` como variables del servicio. La clave anon/publicable se entrega al navegador y no sustituye las políticas RLS; nunca configure `service_role` en el frontend. Ejecute el esquema SQL, cree usuarios desde **Supabase Auth** y desactive el registro público. Las tablas solo permiten operaciones a usuarios autenticados. El login de la app usa correo y contraseña.
 
+En modo cloud, las sesiones se cierran tras 15 minutos sin actividad (teclado, toque, clic o desplazamiento). La cuenta regresiva se comparte entre pestañas; al vencer, se limpia la sesión local y se solicita iniciar sesión otra vez.
+
 Sin configuración, el modo local continúa usando el almacenamiento del navegador. En producción, `REQUIRE_REMOTE_DATA=true` evita que la app caiga silenciosamente a datos locales cuando falta la configuración cloud.
 
 Para migrar datos existentes: abre la versión local en el navegador donde se registraron, usa **Descargar respaldo local** y guarda el archivo de forma privada. En la app cloud, inicia sesión y usa **Importar respaldo**. La importación combina los registros por ID y debe hacerse solo con un respaldo confiable; el archivo contiene datos personales de clientes.

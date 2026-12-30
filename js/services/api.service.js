@@ -1,6 +1,8 @@
 import { ENV } from '../config/env.js';
 
 const SESSION_KEY = 'vap_copier_auth_session';
+const LAST_ACTIVITY_KEY = 'vap_copier_last_activity';
+const SESSION_IDLE_TIMEOUT_MS = 15 * 60 * 1000;
 
 export class ApiService {
   constructor() {
@@ -9,6 +11,11 @@ export class ApiService {
     this.requireRemote = ENV.REQUIRE_REMOTE_DATA;
     this.initialized = false;
     this.session = this.readSession();
+    this.idleTimer = null;
+    this.lastActivityAt = Number(localStorage.getItem(LAST_ACTIVITY_KEY)) || 0;
+    this.idleTimeoutCallback = null;
+    this.activityListeners = null;
+    this.idleExpired = false;
   }
 
   get configured() {
@@ -21,6 +28,12 @@ export class ApiService {
 
   async ensureAuthenticated() {
     if (!this.authenticated) return false;
+    if (!this.lastActivityAt) this.recordActivity(true);
+    if (Date.now() - this.lastActivityAt >= SESSION_IDLE_TIMEOUT_MS) {
+      this.idleExpired = true;
+      this.clearSession();
+      return false;
+    }
     if (this.session.expires_at && this.session.expires_at * 1000 < Date.now() + 30000) {
       return this.refreshSession();
     }
@@ -46,16 +59,20 @@ export class ApiService {
   async signIn(email, password) {
     if (!this.configured) throw new Error('La conexión con la base de datos no está configurada.');
     const session = await this.authRequest('token?grant_type=password', { email, password });
+    this.idleExpired = false;
     this.saveSession(session);
+    this.recordActivity(true);
     return session;
   }
 
   async signOut() {
-    if (this.session?.access_token) {
-      try { await this.authRequest('logout', null, this.session.access_token); }
-      catch { /* El token local se revoca incluso si no hay conexión. */ }
-      finally { this.clearSession(); }
-    } else this.clearSession();
+    const accessToken = this.session?.access_token;
+    this.stopIdleMonitor();
+    this.clearSession();
+    if (accessToken) {
+      try { await this.authRequest('logout', null, accessToken); }
+      catch { /* La sesión local ya quedó cerrada aunque no haya conexión. */ }
+    }
   }
 
   async authRequest(path, body, accessToken = this.apiKey) {
@@ -86,6 +103,83 @@ export class ApiService {
   clearSession() {
     this.session = null;
     localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(LAST_ACTIVITY_KEY);
+    this.lastActivityAt = 0;
+  }
+
+  startIdleMonitor(onTimeout) {
+    if (!this.authenticated) return;
+    this.idleTimeoutCallback = onTimeout;
+    if (!this.lastActivityAt) this.recordActivity(true);
+    if (this.activityListeners) {
+      this.scheduleIdleTimeout();
+      return;
+    }
+
+    const onActivity = () => {
+      if (this.authenticated) this.recordActivity();
+    };
+    const onStorage = event => {
+      if (event.key === LAST_ACTIVITY_KEY && event.newValue) {
+        this.lastActivityAt = Number(event.newValue) || this.lastActivityAt;
+        this.scheduleIdleTimeout();
+      } else if (event.key === SESSION_KEY && !event.newValue && this.authenticated) {
+        const onSessionClosed = this.idleTimeoutCallback;
+        this.stopIdleMonitor();
+        this.session = null;
+        this.lastActivityAt = 0;
+        onSessionClosed?.('signed-out');
+      }
+    };
+
+    const activityEvents = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'];
+    activityEvents.forEach(name => window.addEventListener(name, onActivity, { passive: true }));
+    window.addEventListener('storage', onStorage);
+    this.activityListeners = { activityEvents, onActivity, onStorage };
+    this.scheduleIdleTimeout();
+  }
+
+  stopIdleMonitor() {
+    if (this.idleTimer) clearTimeout(this.idleTimer);
+    this.idleTimer = null;
+    if (!this.activityListeners) return;
+    const { activityEvents, onActivity, onStorage } = this.activityListeners;
+    activityEvents.forEach(name => window.removeEventListener(name, onActivity));
+    window.removeEventListener('storage', onStorage);
+    this.activityListeners = null;
+    this.idleTimeoutCallback = null;
+  }
+
+  recordActivity(force = false) {
+    const now = Date.now();
+    this.lastActivityAt = now;
+    if (force || now - Number(localStorage.getItem(LAST_ACTIVITY_KEY) || 0) >= 2000) {
+      localStorage.setItem(LAST_ACTIVITY_KEY, String(now));
+    }
+    this.scheduleIdleTimeout();
+  }
+
+  scheduleIdleTimeout() {
+    if (!this.authenticated || !this.activityListeners) return;
+    if (this.idleTimer) clearTimeout(this.idleTimer);
+    const elapsed = Date.now() - this.lastActivityAt;
+    const remaining = SESSION_IDLE_TIMEOUT_MS - elapsed;
+    if (remaining <= 0) {
+      this.expireIdleSession();
+      return;
+    }
+    this.idleTimer = setTimeout(() => this.scheduleIdleTimeout(), remaining + 50);
+  }
+
+  expireIdleSession() {
+    if (!this.authenticated) return;
+    const accessToken = this.session.access_token;
+    const onTimeout = this.idleTimeoutCallback;
+    this.idleExpired = true;
+    this.stopIdleMonitor();
+    this.clearSession();
+    if (accessToken) this.authRequest('logout', null, accessToken).catch(() => {});
+    onTimeout?.('idle');
   }
 
   async refreshSession() {

@@ -40,12 +40,21 @@ async function router() {
     return;
   }
   if (apiService.configured && !(await apiService.ensureAuthenticated())) {
-    renderLogin();
+    const expiredByIdle = apiService.idleExpired;
+    apiService.idleExpired = false;
+    renderLogin(expiredByIdle ? 'Tu sesión se cerró por 15 minutos de inactividad. Inicia sesión nuevamente.' : '');
     return;
   }
 
   sidebar.hidden = false;
   setAuthMode(false);
+  if (apiService.configured) {
+    apiService.startIdleMonitor(reason => {
+      renderLogin(reason === 'idle'
+        ? 'Tu sesión se cerró por 15 minutos de inactividad. Inicia sesión nuevamente.'
+        : 'Tu sesión se cerró en otra pestaña. Inicia sesión nuevamente.');
+    });
+  }
   logoutButton.hidden = !apiService.configured;
   backupButton.hidden = apiService.configured;
   importBackupButton.hidden = !apiService.configured;
