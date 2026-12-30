@@ -52,8 +52,12 @@ create table if not exists ventas (
   metodo_pago text,
   subtotal numeric(12,2) not null,
   igv numeric(12,2) not null,
-  total numeric(12,2) not null
+  total numeric(12,2) not null,
+  estado text not null default 'emitida' check (estado in ('emitida', 'anulada'))
 );
+
+alter table ventas
+  add column if not exists estado text not null default 'emitida' check (estado in ('emitida', 'anulada'));
 
 create table if not exists servicios (
   id uuid primary key default gen_random_uuid(),
@@ -203,6 +207,8 @@ declare
   detalle jsonb := '[]'::jsonb;
   subtotal numeric(12,2) := 0;
   igv numeric(12,2);
+  total numeric(12,2) := 0;
+  next_seq integer;
   venta public.ventas%rowtype;
 begin
   if jsonb_typeof(p_items) is distinct from 'array' then
@@ -224,19 +230,25 @@ begin
     if producto.stock < cantidad then raise exception 'Stock insuficiente para %', producto.nombre; end if;
 
     update public.inventario set stock = stock - cantidad where id = item_id;
-    subtotal := subtotal + producto.precio * cantidad;
+    total := total + producto.precio * cantidad;
     detalle := detalle || jsonb_build_array(jsonb_build_object(
       'id', producto.id, 'nombre', producto.nombre, 'precio', producto.precio, 'cantidad', cantidad
     ));
   end loop;
 
-  subtotal := round(subtotal, 2);
-  igv := round(subtotal * 0.18, 2);
-  insert into public.ventas (numero, fecha, cliente, items, metodo_pago, subtotal, igv, total)
+  total := round(total, 2);
+  subtotal := round(total / 1.18, 2);
+  igv := round(total - subtotal, 2);
+
+  select coalesce(max((regexp_match(numero, '^B001-(\d+)$'))[1]::integer), 0) + 1
+  into next_seq
+  from public.ventas;
+
+  insert into public.ventas (numero, fecha, cliente, items, metodo_pago, subtotal, igv, total, estado)
   values (
-    'VAP-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
+    'B001-' || lpad(next_seq::text, 6, '0'),
     now(), coalesce(p_cliente, '{}'::jsonb), detalle, p_metodo_pago,
-    subtotal, igv, subtotal + igv
+    subtotal, igv, total, 'emitida'
   )
   returning * into venta;
 

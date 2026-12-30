@@ -2324,6 +2324,222 @@
         background: transparent !important;
         box-shadow: none !important;
     }
+
+    #boletaDialog.print-mode,
+    #boletaDialog.print-mode * {
+        visibility: visible !important;
+    }
+
+    #boletaDialog.print-mode {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        max-height: none;
+        height: auto;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    #boletaDialog.print-mode .modal-header,
+    #boletaDialog.print-mode .modal-actions {
+        display: none !important;
+    }
+
+    #boletaDialog.print-mode .boleta-document {
+        padding: 4mm 6mm;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #111;
+    }
+}
+
+.sales-history-panel {
+    margin-top: 22px;
+}
+
+.sales-stats-grid {
+    padding: 0 22px;
+    margin-top: 16px;
+    margin-bottom: 4px;
+}
+
+.boleta-history-heading {
+    gap: 12px;
+}
+
+.boleta-dialog {
+    width: min(680px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    border: 0;
+    border-radius: 12px;
+    padding: 0;
+    overflow: auto;
+    box-shadow: 0 24px 70px rgba(20, 32, 48, .25);
+}
+
+.boleta-dialog::backdrop {
+    background: rgba(23, 32, 51, .58);
+}
+
+.boleta-modal-shell {
+    background: #fff;
+}
+
+.boleta-document {
+    padding: 20px 26px;
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+}
+
+.boleta-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #30394a;
+}
+
+.boleta-company {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.boleta-company img {
+    width: 84px;
+    height: auto;
+    object-fit: contain;
+}
+
+.boleta-company > div {
+    display: grid;
+    gap: 2px;
+    font-size: 11px;
+}
+
+.boleta-company strong {
+    font-size: 14px;
+}
+
+.boleta-box {
+    display: grid;
+    gap: 4px;
+    padding: 10px 14px;
+    border: 1.5px solid #30394a;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.boleta-box span {
+    font-size: 10px;
+    font-weight: 800;
+    color: #30394a;
+}
+
+.boleta-box strong {
+    font-size: 15px;
+}
+
+.boleta-void-stamp {
+    color: #b91c1c;
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.boleta-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 14px;
+    padding: 10px 0;
+    font-size: 12px;
+}
+
+.boleta-items-table {
+    width: 100%;
+    border: 1px solid #777;
+    font-size: 12px;
+}
+
+.boleta-items-table th,
+.boleta-items-table td {
+    border: 1px solid #777;
+    padding: 6px 8px;
+}
+
+.boleta-items-table th {
+    background: #fff;
+    color: #111;
+    font-size: 11px;
+    text-align: center;
+}
+
+.boleta-items-table td:nth-child(1),
+.boleta-items-table td:nth-child(3),
+.boleta-items-table td:nth-child(4) {
+    text-align: center;
+}
+
+.boleta-totals {
+    display: grid;
+    width: min(280px, 100%);
+    gap: 4px;
+    margin: 12px 0 10px auto;
+    font-size: 12px;
+}
+
+.boleta-totals div {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 6px;
+    border-bottom: 1px solid #d5dbe3;
+}
+
+.boleta-totals .boleta-total-row {
+    border-top: 1.5px solid #111;
+    border-bottom: 1.5px solid #111;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.boleta-note {
+    margin: 10px 0 0;
+    color: #596476;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media screen and (max-width: 760px) {
+    .sales-stats-grid {
+        padding: 0 16px;
+    }
+
+    .boleta-history-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .boleta-history-heading button {
+        width: 100%;
+    }
+
+    .boleta-dialog {
+        width: calc(100vw - 12px);
+        max-height: calc(100dvh - 12px);
+    }
+
+    .boleta-document {
+        padding: 14px;
+    }
+
+    .boleta-header,
+    .boleta-meta {
+        grid-template-columns: 1fr;
+    }
 }
 
 .document-footer label span {
