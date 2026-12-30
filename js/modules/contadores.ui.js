@@ -74,7 +74,7 @@ export async function renderContadores(container) {
               <label>Marca:<input name="marca" value="Ricoh"></label>
               <label>Modelo:<input name="modelo" value="MP 2555"></label>
               <label>N° de serie:<input name="numeroSerie" placeholder="C298R900123"></label>
-              <label>MES:<select name="mesPrincipal" aria-label="Mes principal">${MESES.map(mes => `<option value="${mes}">${mes}</option>`).join('')}</select></label>
+              <label>MES:<select name="mesPrincipal" aria-label="Mes principal">${MESES.map(mes => `<option value="${mes}">${mes}</option>`).join('')}</select><span id="monthPrintValue" class="month-print-value" aria-hidden="true"></span></label>
             </div>
           </div>
 
@@ -230,6 +230,7 @@ export async function renderContadores(container) {
     const area = String(form.elements.area?.value || 'ADMISION').toUpperCase();
     const year = String(form.elements.anio?.value || new Date().getFullYear());
     const month = String(form.elements.mesPrincipal?.value || 'ABRIL').toUpperCase();
+    container.querySelector('#monthPrintValue').textContent = month;
     container.querySelector('#letterArea').textContent = area;
     container.querySelector('#documentMachineTitle').textContent = `CONTADOR MENSUAL MULTIFUNCIONAL OFICINA DE ${area}`;
     updateClientHeader();
