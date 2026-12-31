@@ -350,12 +350,12 @@ export async function renderProformas(container) {
   }
 
   function getNextProformaNumber(fechaEmision) {
-    const [year, month] = String(fechaEmision || today()).split('-');
+    const [year] = String(fechaEmision || today()).split('-');
     const maxSeq = proformas.reduce((max, item) => {
-      const match = String(item.numero || '').trim().match(/^(\d+)-\d{6}$/);
-      return match ? Math.max(max, Number(match[1])) : max;
+      const match = String(item.numero || '').trim().match(/^(\d+)-(\d{4})$/);
+      return match && match[2] === year ? Math.max(max, Number(match[1])) : max;
     }, 0);
-    return `${String(maxSeq + 1).padStart(3, '0')}-${month}${year}`;
+    return `${String(maxSeq + 1).padStart(3, '0')}-${year}`;
   }
 
   function updatePrintMeta() {
