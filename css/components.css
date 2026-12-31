@@ -1824,13 +1824,13 @@
 
 @page {
     size: 210mm 297mm;
-    margin: 3mm 4mm;
+    margin: 6mm;
 }
 
 @media print {
     @page {
         size: 210mm 297mm;
-        margin: 3mm 4mm;
+        margin: 6mm;
     }
 
     html,
@@ -1899,8 +1899,8 @@
 
 #proformaDialog.print-mode .proforma-document {
         width: 100%;
-        min-height: 290mm;
-        padding: 0 2mm 0;
+        min-height: 280mm;
+        padding: 2mm 5mm 2mm;
         display: flex;
         flex-direction: column;
         color: #111;
@@ -1908,6 +1908,7 @@
 
     #proformaDialog.print-mode .document-header {
         height: 76px;
+        margin-top: 0;
     }
 
     #proformaDialog.print-mode .header-konica {
