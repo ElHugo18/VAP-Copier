@@ -281,7 +281,7 @@ function buildApisPeruInvoicePayload(venta) {
     },
     company: {
       ruc: process.env.COMPANY_RUC || '20614538768',
-      razonSocial: process.env.COMPANY_RAZON_SOCIAL || 'VAP COPIER EIRL.',
+      razonSocial: process.env.COMPANY_RAZON_SOCIAL || 'VAP COPIER E.I.R.L.',
       nombreComercial: process.env.COMPANY_NOMBRE_COMERCIAL || 'VAP COPIER',
       address: {
         ubigeo: process.env.COMPANY_UBIGEO || '170101',

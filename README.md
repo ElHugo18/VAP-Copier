@@ -49,7 +49,7 @@ $env:COMPANY_PROVINCIA="TAMBOPATA"
 $env:COMPANY_DISTRITO="TAMBOPATA"
 ```
 
-*(Opcionalmente también acepta `COMPANY_RUC`, `COMPANY_RAZON_SOCIAL`, `COMPANY_NOMBRE_COMERCIAL` y `COMPANY_DIRECCION`; por defecto usa los datos de VAP COPIER EIRL).*
+*(Opcionalmente también acepta `COMPANY_RUC`, `COMPANY_RAZON_SOCIAL`, `COMPANY_NOMBRE_COMERCIAL` y `COMPANY_DIRECCION`; por defecto usa los datos de VAP COPIER E.I.R.L.).*
 
 > **Importante:** `APISPERU_DNI_RUC_TOKEN` y `APISPERU_FACTURACION_TOKEN` son tokens **distintos** emitidos en el panel de APIsPERU. Nunca los pongas dentro de JavaScript, HTML o archivos versionados.
 

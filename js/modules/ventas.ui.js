@@ -389,9 +389,9 @@ export async function renderVentas(container) {
     container.querySelector('#boletaDocument').innerHTML = `
       <div class="boleta-header">
         <div class="boleta-company">
-          <img src="doc-assets/image2.jpeg" alt="VAP Copier EIRL">
+          <img src="doc-assets/image2.jpeg" alt="VAP Copier E.I.R.L.">
           <div>
-            <strong>VAP COPIER EIRL.</strong>
+            <strong>VAP COPIER E.I.R.L.</strong>
             <span>RUC: 20614538768</span>
             <span>PJ. LOS CIPRESES MZ. G LT. 20 LOS CASTAÑOS.</span>
             <span>CEL: 974786081 · EMAIL: vitochi1@hotmail.com</span>

@@ -36,7 +36,7 @@ export async function renderContadores(container) {
         <div class="counter-document">
           <div class="document-header">
             <img class="header-logo header-konica" src="doc-assets/image1.jpeg" alt="Konica Minolta">
-            <img class="header-logo header-copy" src="doc-assets/image2.jpeg" alt="VAP Copier EIRL">
+            <img class="header-logo header-copy" src="doc-assets/image2.jpeg" alt="VAP Copier E.I.R.L.">
             <div class="header-brands">
               <img src="doc-assets/image3.jpeg" alt="Ricoh">
               <img src="doc-assets/image4.png" alt="Kyocera">
@@ -45,7 +45,7 @@ export async function renderContadores(container) {
 
           <div class="document-services">VENTA Y ALQUILER DE COPIADORAS MULTIFUNCIONALES, VENTA DE EQUIPOS PARA OFICINA, VENTA DE REPUESTOS,<br>INSUMOS, SERVICIO TÉCNICO, SERVICIO DE FOTOCOPIAS E IMPRESIONES EN BLANCO Y NEGRO Y A TODO COLOR</div>
 
-          <div class="document-code"><strong id="documentCode">INFORME VAP COPIER EIRL</strong> <input class="document-number-input" name="numeroInforme" value="001-2026" aria-label="Número de informe"></div>
+          <div class="document-code"><strong id="documentCode">INFORME VAP COPIER E.I.R.L.</strong> <input class="document-number-input" name="numeroInforme" value="001-2026" aria-label="Número de informe"></div>
 
           <label class="counter-client-picker">Cliente del informe
             <select name="cliente_id" required>
@@ -58,7 +58,7 @@ export async function renderContadores(container) {
 
           <div class="document-letter-fields">
             <div><label>PARA</label><strong>:</strong><input name="para" value="JEFE DE LA UNIDAD DE LOGISTICA DEL HOSPITAL SANTA ROSA."></div>
-            <div><label>DE</label><strong>:</strong><input name="de" value="GISELA ALVAREZ REAÑO.\nGERENTE DE VAP COPIER EIRL."></div>
+            <div><label>DE</label><strong>:</strong><input name="de" value="GISELA ALVAREZ REAÑO. GERENTE DE VAP COPIER E.I.R.L."></div>
             <div class="asunto-row"><label>ASUNTO</label><strong>:</strong><input name="asuntoPrimera" value="CONTADOR MENSUAL DE IMPRESIONES CONSUMIDAS EN EL MES DE ABRIL"><input name="asuntoSegunda" value="EN LA OFICINA DE ADMISION."></div>
             <div><label>FECHA</label><strong>:</strong><input name="fechaTexto" value="Puerto Maldonado, 05 de mayo del 2026."></div>
           </div>
@@ -94,7 +94,7 @@ export async function renderContadores(container) {
 
           <div class="document-footer">
             <div>
-              <label>DE :<span>VAP COPIER EIRL.</span></label>
+              <label>DE :<span>VAP COPIER E.I.R.L.</span></label>
               <label>RUC:<span>20614538768</span></label>
               <label>CCI:<span>011-263-000200462867-19</span></label>
             </div>
@@ -164,7 +164,7 @@ export async function renderContadores(container) {
     }
     data.clienteNombre = selectedClient.nombres;
     data.cliente_id = selectedClient.id || null;
-    data.pieNombre = 'VAP COPIER EIRL.';
+    data.pieNombre = 'VAP COPIER E.I.R.L.';
     data.pieRuc = '20614538768';
     data.pieCci = '011-263-000200462867-19';
     data.pieDireccion = 'PJ. LOS CIPRESES MZ. G LT. 20 LOS CASTAÑOS.';
@@ -264,7 +264,7 @@ export async function renderContadores(container) {
   function updateClientHeader() {
     const cliente = getSelectedClient();
     const esSantaRosa = normalizeText(cliente?.nombres).includes('hospital santa rosa');
-    container.querySelector('#documentCode').textContent = esSantaRosa ? 'INFORME VAP COPIER EIRL' : 'INFORME DE CONTADOR';
+    container.querySelector('#documentCode').textContent = esSantaRosa ? 'INFORME VAP COPIER E.I.R.L.' : 'INFORME DE CONTADOR';
     container.querySelector('#documentLetter').innerHTML = esSantaRosa
       ? 'Es grato dirigirme a Ud. Para hacerle llegar el Contador de la impresora multifuncional en alquiler en la oficina de <strong id="letterArea"></strong> del HSR. Para que se realice el trámite de pago teniendo un consumo total de <strong id="letterCopies"></strong>.'
       : `Es grato dirigirme a Ud. Para hacerle llegar el contador de la impresora multifuncional en alquiler para <strong>${escapeHtml(cliente?.nombres || 'el cliente')}</strong>, en la oficina de <strong id="letterArea"></strong>. Para que se realice el trámite de pago teniendo un consumo total de <strong id="letterCopies"></strong>.`;
@@ -288,7 +288,7 @@ export async function renderContadores(container) {
     form.elements.para.value = anterior?.para || (esSantaRosa
       ? 'JEFE DE LA UNIDAD DE LOGISTICA DEL HOSPITAL SANTA ROSA'
       : `A LA ATENCIÓN DE ${cliente.nombres.toUpperCase()}.`);
-    form.elements.de.value = anterior?.de || 'GISELA ALVAREZ REAÑO.\nGERENTE DE VAP COPIER EIRL.';
+    form.elements.de.value = anterior?.de || 'GISELA ALVAREZ REAÑO. GERENTE DE VAP COPIER E.I.R.L.';
     form.elements.area.value = equipoSeleccionado?.alquiler_actual?.servicio || anterior?.area || (esSantaRosa ? 'ADMISION' : '');
     form.elements.marca.value = equipoSeleccionado?.marca || anterior?.marca || (esSantaRosa ? 'Ricoh' : '');
     form.elements.modelo.value = equipoSeleccionado?.modelo || anterior?.modelo || (esSantaRosa ? 'MP 2555' : '');
