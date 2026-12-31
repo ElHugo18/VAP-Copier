@@ -59,7 +59,7 @@ export async function renderContadores(container) {
           <div class="document-letter-fields">
             <div><label>PARA</label><strong>:</strong><input name="para" value="JEFE DE LA UNIDAD DE LOGISTICA DEL HOSPITAL SANTA ROSA."></div>
             <div><label>DE</label><strong>:</strong><input name="de" value="GISELA ALVAREZ REAÑO. GERENTE DE VAP COPIER E.I.R.L."></div>
-            <div class="asunto-row"><label>ASUNTO</label><strong>:</strong><input name="asuntoPrimera" value="CONTADOR MENSUAL DE IMPRESIONES CONSUMIDAS EN EL MES DE ABRIL"><input name="asuntoSegunda" value="EN LA OFICINA DE ADMISION."></div>
+            <div class="asunto-row"><label>ASUNTO</label><strong>:</strong><input name="asuntoPrimera" value="CONTADOR MENSUAL DE IMPRESIONES CONSUMIDAS EN EL MES DE"><input name="asuntoSegunda" value="ABRIL EN LA OFICINA DE ADMISION."></div>
             <div><label>FECHA</label><strong>:</strong><input name="fechaTexto" value="Puerto Maldonado, 05 de mayo del 2026."></div>
           </div>
 
@@ -141,8 +141,8 @@ export async function renderContadores(container) {
   form.elements.equipo_id.addEventListener('change', fillFromRental);
   form.elements.area.addEventListener('input', updateDocumentText);
   form.elements.mesPrincipal.addEventListener('change', () => {
-    form.elements.asuntoPrimera.value = `CONTADOR MENSUAL DE IMPRESIONES CONSUMIDAS EN EL MES DE ${String(form.elements.mesPrincipal.value).toUpperCase()}`;
-    form.elements.asuntoSegunda.value = `EN LA OFICINA DE ${String(form.elements.area.value).toUpperCase()}.`;
+    form.elements.asuntoPrimera.value = 'CONTADOR MENSUAL DE IMPRESIONES CONSUMIDAS EN EL MES DE';
+    form.elements.asuntoSegunda.value = `${String(form.elements.mesPrincipal.value).toUpperCase()} EN LA OFICINA DE ${String(form.elements.area.value).toUpperCase()}.`;
     recalculateDocument();
   });
   form.elements.anio.addEventListener('input', updateDocumentText);
@@ -250,8 +250,8 @@ export async function renderContadores(container) {
     container.querySelector('#letterArea').textContent = area;
     container.querySelector('#documentMachineTitle').textContent = `CONTADOR MENSUAL MULTIFUNCIONAL OFICINA DE ${area}`;
     updateClientHeader();
-    form.elements.asuntoPrimera.value = `CONTADOR MENSUAL DE IMPRESIONES CONSUMIDAS EN EL MES DE ${month}`;
-    form.elements.asuntoSegunda.value = `EN LA OFICINA DE ${area}.`;
+    form.elements.asuntoPrimera.value = 'CONTADOR MENSUAL DE IMPRESIONES CONSUMIDAS EN EL MES DE';
+    form.elements.asuntoSegunda.value = `${month} EN LA OFICINA DE ${area}.`;
 
     if (form.elements.fechaInforme?.value) {
       const fecha = new Date(`${form.elements.fechaInforme.value}T12:00:00`);
