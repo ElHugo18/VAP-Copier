@@ -2144,13 +2144,21 @@
     }
 
     #proformaDialog.print-mode .proforma-closing {
-        margin-top: 8px;
+        margin-top: auto;
+        margin-bottom: 4px;
         font-size: 12px;
     }
 
-    #proformaDialog.print-mode .document-signature {
-        min-height: 66px;
-        flex: 0 0 66px;
+    #proformaDialog.print-mode .proforma-signatures {
+        flex-direction: row;
+        justify-content: center;
+        gap: 60px;
+        margin: 4px 0 18px;
+    }
+
+    #proformaDialog.print-mode .proforma-signature-image {
+        width: 195px;
+        height: auto;
     }
 
     #proformaDialog.print-mode .signature-space {
@@ -2160,7 +2168,7 @@
     #proformaDialog.print-mode .document-footer {
         grid-template-columns: 1fr 1fr;
         gap: 8px;
-        margin-top: auto;
+        margin-top: 0;
         margin-bottom: 0;
     }
 
