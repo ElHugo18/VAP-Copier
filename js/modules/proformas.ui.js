@@ -98,7 +98,7 @@ export async function renderProformas(container) {
             <label class="service-term">GARANTÍA<input name="garantia" placeholder="90 días"></label>
           </div>
           <p class="proforma-closing"><strong>Atentamente,</strong></p>
-          <div class="proforma-signatures"><div><img id="proformaSignerImage" class="proforma-signature-image goods-term" src="doc-assets/firma.jpeg" alt="Firma Gisela Alvarez Reaño"><span class="service-term"></span><strong id="proformaSignerName" class="service-term">FIRMA DEL REPRESENTANTE TÉCNICO</strong></div><div class="service-term"><span></span><strong>FIRMA Y SELLO DEL CLIENTE</strong></div></div>
+          <div class="proforma-signatures"><div><img id="proformaSignerImage" class="proforma-signature-image goods-term" src="doc-assets/firma.jpeg" alt="Firma Gisela Alvarez Reaño"><span class="service-term proforma-signature-line"><img class="proforma-tech-signature" src="doc-assets/firmav.jpeg" alt="Firma del representante técnico"></span><strong id="proformaSignerName" class="service-term">FIRMA DEL REPRESENTANTE TÉCNICO</strong></div><div class="service-term"><span></span><strong>FIRMA Y SELLO DEL CLIENTE</strong></div></div>
           <div class="document-footer">
             <div>
               <label>DE :<span>VAP COPIER EIRL.</span></label>
