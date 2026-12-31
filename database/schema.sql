@@ -53,11 +53,21 @@ create table if not exists ventas (
   subtotal numeric(12,2) not null,
   igv numeric(12,2) not null,
   total numeric(12,2) not null,
-  estado text not null default 'emitida' check (estado in ('emitida', 'anulada'))
+  estado text not null default 'emitida' check (estado in ('emitida', 'anulada')),
+  tipo_comprobante text not null default 'boleta' check (tipo_comprobante in ('boleta', 'factura')),
+  sunat_estado text not null default 'interno' check (sunat_estado in ('interno', 'aceptado', 'rechazado', 'error')),
+  sunat_codigo text,
+  sunat_mensaje text,
+  sunat_hash text
 );
 
 alter table ventas
-  add column if not exists estado text not null default 'emitida' check (estado in ('emitida', 'anulada'));
+  add column if not exists estado text not null default 'emitida' check (estado in ('emitida', 'anulada')),
+  add column if not exists tipo_comprobante text not null default 'boleta' check (tipo_comprobante in ('boleta', 'factura')),
+  add column if not exists sunat_estado text not null default 'interno' check (sunat_estado in ('interno', 'aceptado', 'rechazado', 'error')),
+  add column if not exists sunat_codigo text,
+  add column if not exists sunat_mensaje text,
+  add column if not exists sunat_hash text;
 
 create table if not exists servicios (
   id uuid primary key default gen_random_uuid(),
@@ -193,7 +203,14 @@ begin
   end loop;
 end $$;
 
-create or replace function public.registrar_venta(p_cliente jsonb, p_items jsonb, p_metodo_pago text)
+drop function if exists public.registrar_venta(jsonb, jsonb, text);
+
+create or replace function public.registrar_venta(
+  p_cliente jsonb,
+  p_items jsonb,
+  p_metodo_pago text,
+  p_tipo_comprobante text default 'boleta'
+)
 returns setof public.ventas
 language plpgsql
 security invoker
@@ -208,6 +225,9 @@ declare
   subtotal numeric(12,2) := 0;
   igv numeric(12,2);
   total numeric(12,2) := 0;
+  v_tipo text;
+  v_serie text;
+  v_regex text;
   next_seq integer;
   venta public.ventas%rowtype;
 begin
@@ -217,6 +237,10 @@ begin
   if jsonb_array_length(p_items) = 0 then
     raise exception 'Agregue al menos un producto';
   end if;
+
+  v_tipo := case when lower(coalesce(p_tipo_comprobante, 'boleta')) = 'factura' then 'factura' else 'boleta' end;
+  v_serie := case when v_tipo = 'factura' then 'F001' else 'B001' end;
+  v_regex := '^' || v_serie || '-(\d+)$';
 
   for item in select value from jsonb_array_elements(p_items) loop
     item_id := nullif(item->>'id', '')::uuid;
@@ -232,7 +256,7 @@ begin
     update public.inventario set stock = stock - cantidad where id = item_id;
     total := total + producto.precio * cantidad;
     detalle := detalle || jsonb_build_array(jsonb_build_object(
-      'id', producto.id, 'nombre', producto.nombre, 'precio', producto.precio, 'cantidad', cantidad
+      'id', producto.id, 'codigo', producto.codigo, 'nombre', producto.nombre, 'precio', producto.precio, 'cantidad', cantidad
     ));
   end loop;
 
@@ -240,15 +264,15 @@ begin
   subtotal := round(total / 1.18, 2);
   igv := round(total - subtotal, 2);
 
-  select coalesce(max((regexp_match(numero, '^B001-(\d+)$'))[1]::integer), 0) + 1
+  select coalesce(max((regexp_match(numero, v_regex))[1]::integer), 0) + 1
   into next_seq
   from public.ventas;
 
-  insert into public.ventas (numero, fecha, cliente, items, metodo_pago, subtotal, igv, total, estado)
+  insert into public.ventas (numero, fecha, cliente, items, metodo_pago, subtotal, igv, total, estado, tipo_comprobante, sunat_estado)
   values (
-    'B001-' || lpad(next_seq::text, 6, '0'),
+    v_serie || '-' || lpad(next_seq::text, 6, '0'),
     now(), coalesce(p_cliente, '{}'::jsonb), detalle, p_metodo_pago,
-    subtotal, igv, total, 'emitida'
+    subtotal, igv, total, 'emitida', v_tipo, 'interno'
   )
   returning * into venta;
 
@@ -256,8 +280,8 @@ begin
 end;
 $$;
 
-revoke all on function public.registrar_venta(jsonb, jsonb, text) from public;
-grant execute on function public.registrar_venta(jsonb, jsonb, text) to authenticated;
+revoke all on function public.registrar_venta(jsonb, jsonb, text, text) from public;
+grant execute on function public.registrar_venta(jsonb, jsonb, text, text) to authenticated;
 
 create or replace function public.anular_venta(p_venta_id uuid)
 returns setof public.ventas

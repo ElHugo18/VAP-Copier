@@ -12,10 +12,22 @@ services:
       - key: REQUIRE_REMOTE_DATA
         value: "true"
       - key: DOCUMENT_PROVIDER
-        value: decolecta
+        value: apisperu
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_ANON_KEY
         sync: false
-      - key: DECOLECTA_API_TOKEN
+      - key: APISPERU_DNI_RUC_TOKEN
         sync: false
+      - key: APISPERU_FACTURACION_TOKEN
+        sync: false
+      - key: APISPERU_FACTURACION_URL
+        value: https://facturacion.apisperu.com/api/v1
+      - key: COMPANY_UBIGEO
+        value: "170101"
+      - key: COMPANY_DEPARTAMENTO
+        value: MADRE DE DIOS
+      - key: COMPANY_PROVINCIA
+        value: TAMBOPATA
+      - key: COMPANY_DISTRITO
+        value: TAMBOPATA

@@ -11,104 +11,54 @@ npm start
 
 Abrir `http://localhost:8080`.
 
-## Configurar RENIEC y SUNAT
+## Configurar APIsPERU (DNI/RUC y Facturación Electrónica)
 
-Las consultas pasan por el servidor Node para evitar exponer tokens en el navegador.
+Las consultas de identidad y la emisión de comprobantes electrónicos pasan por el servidor Node (`server.js`) para no exponer tokens en el navegador.
 
-### Variables de entorno para DNI/RENIEC
+### Consultas de DNI (RENIEC) y RUC (SUNAT)
 
-- `RENIEC_API_URL`: URL de su proveedor autorizado. Puede incluir `{numero}`.
-- `RENIEC_API_TOKEN`: token del proveedor.
+Usa el servicio `https://dniruc.apisperu.com/api/v1` (el token se envía como parámetro `?token=...`):
 
-### Variables de entorno para RUC/SUNAT
+- DNI: `GET https://dniruc.apisperu.com/api/v1/dni/{numero}?token={TOKEN}`
+- RUC: `GET https://dniruc.apisperu.com/api/v1/ruc/{numero}?token={TOKEN}`
 
-- `SUNAT_API_URL`: URL de su proveedor autorizado. Puede incluir `{numero}`.
-- `SUNAT_API_TOKEN`: token del proveedor.
-
-Ejemplo en PowerShell:
+Configuración en PowerShell:
 
 ```powershell
-$env:RENIEC_API_URL="https://proveedor.example/api/dni/{numero}"
-$env:RENIEC_API_TOKEN="su-token"
-$env:SUNAT_API_URL="https://proveedor.example/api/ruc/{numero}"
-$env:SUNAT_API_TOKEN="su-token"
+$env:DOCUMENT_PROVIDER="apisperu"
+$env:APISPERU_DNI_RUC_TOKEN="TU_TOKEN_DNI_RUC"
 npm start
 ```
 
-Sin credenciales, el sistema responde con un mensaje de configuración requerida. No se utilizarán datos simulados.
+### Facturación Electrónica (Boletas y Facturas SUNAT)
 
-RENIEC maneja datos personales protegidos y normalmente requiere contratación de un proveedor autorizado o integración gubernamental. El sistema mantiene los secretos únicamente en el backend.
+Usa el servicio `https://facturacion.apisperu.com/api/v1` (el token de empresa se envía como `Authorization: Bearer {TOKEN}`):
 
-## Configurar consultas REST de terceros
+- Emisión: `POST /api/facturacion/emitir` → `POST /api/v1/invoice/send`
+- PDF oficial (con QR): `POST /api/facturacion/pdf` → `POST /api/v1/invoice/pdf`
+- XML firmado: `POST /api/facturacion/xml` → `POST /api/v1/invoice/xml`
 
-Las consultas pasan por el servidor Node para evitar exponer tokens en el navegador. Hay dos modos:
+Variables de entorno:
 
-### Modo de prueba
+```powershell
+$env:APISPERU_FACTURACION_TOKEN="TU_TOKEN_FACTURACION"
+$env:APISPERU_FACTURACION_URL="https://facturacion.apisperu.com/api/v1"
+$env:COMPANY_UBIGEO="170101"
+$env:COMPANY_DEPARTAMENTO="MADRE DE DIOS"
+$env:COMPANY_PROVINCIA="TAMBOPATA"
+$env:COMPANY_DISTRITO="TAMBOPATA"
+```
 
-Es el modo predeterminado:
+*(Opcionalmente también acepta `COMPANY_RUC`, `COMPANY_RAZON_SOCIAL`, `COMPANY_NOMBRE_COMERCIAL` y `COMPANY_DIRECCION`; por defecto usa los datos de VAP COPIER EIRL).*
+
+> **Importante:** `APISPERU_DNI_RUC_TOKEN` y `APISPERU_FACTURACION_TOKEN` son tokens **distintos** emitidos en el panel de APIsPERU. Nunca los pongas dentro de JavaScript, HTML o archivos versionados.
+
+### Modo de prueba local (sin tokens)
 
 ```powershell
 $env:DOCUMENT_PROVIDER="mock"
 npm start
 ```
-
-### API Perú
-
-Configure las URLs que entregue su proveedor. Estas pueden contener `{numero}`:
-
-```powershell
-$env:DOCUMENT_PROVIDER="apiperu"
-$env:APIPERU_DNI_URL="https://api.delproveedor.example/dni/{numero}"
-$env:APIPERU_RUC_URL="https://api.delproveedor.example/ruc/{numero}"
-$env:APIPERU_TOKEN="SU_TOKEN"
-npm start
-```
-
-También admite credenciales separadas:
-
-- `APIPERU_DNI_TOKEN`
-- `APIPERU_RUC_TOKEN`
-- `RENIEC_API_URL` y `RENIEC_API_TOKEN`
-- `SUNAT_API_URL` y `SUNAT_API_TOKEN`
-
-La API enviará el token como `Authorization: Bearer TOKEN`. Las respuestas comunes de DNI y RUC se normalizan automáticamente antes de llenar el formulario.
-
-RENIEC maneja datos personales protegidos y requiere un proveedor autorizado o integración gubernamental. No envíes credenciales al frontend ni las publiques en Git.
-
-## Decolecta
-
-Decolecta ofrece consultas REST mediante su API hospedada en `api.decolecta.com`.
-
-Endpoints utilizados:
-
-- DNI: `https://api.decolecta.com/v1/reniec/dni?numero=46027897`
-- RUC: `https://api.decolecta.com/v1/sunat/ruc?numero=20601030013`
-
-Configuración en PowerShell:
-
-```powershell
-npm run start:decolecta
-```
-
-La primera vez, el script solicitará el token de forma oculta y no lo dejará escrito en el historial de comandos. Después de validarlo, lo guardará cifrado con DPAPI en el perfil local de Windows y lo reutilizará en futuros inicios. El token solo puede descifrarse desde la misma cuenta de Windows y el mismo equipo. Pegue el token únicamente en el aviso de la terminal y presione Enter.
-
-Para borrar el token guardado, elimine `%LOCALAPPDATA%\VAP Copier\decolecta-token.dpapi`. Si el token deja de ser válido, actualice o elimine ese archivo y vuelva a iniciar el script para ingresar uno nuevo.
-
-También puede configurarlo manualmente:
-
-```powershell
-$env:DOCUMENT_PROVIDER="decolecta"
-$env:DECOLECTA_API_TOKEN="PEGAR_AQUI_EL_TOKEN"
-npm start
-```
-
-Este modo manual requiere configurar las variables cada vez que abra una terminal nueva. El token se enviará como:
-
-```text
-Authorization: Bearer TU_TOKEN
-```
-
-No configure el token dentro de JavaScript, HTML o archivos versionados. Cada consulta consume una petición del plan activo de Decolecta.
 
 ## PostgreSQL/Supabase
 
@@ -124,7 +74,7 @@ Para migrar datos existentes: abre la versión local en el navegador donde se re
 
 ### Publicación en Render
 
-El archivo `render.yaml` prepara el servicio Node que publica la app y el proxy de Decolecta. Conecta el repositorio desde Render como Blueprint y define allí `SUPABASE_URL`, `SUPABASE_ANON_KEY` y `DECOLECTA_API_TOKEN` cuando se soliciten. No subas esos valores a Git. El plan `starter` del manifiesto es de pago; no confirma ni crea el servicio hasta que aceptes la publicación en Render.
+El archivo `render.yaml` prepara el servicio Node que publica la app y el proxy de APIsPERU (consultas DNI/RUC y facturación electrónica). Conecta el repositorio desde Render como Blueprint y define allí `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `APISPERU_DNI_RUC_TOKEN` y `APISPERU_FACTURACION_TOKEN` cuando se soliciten. No subas esos valores a Git. El plan `starter` del manifiesto es de pago; no confirma ni crea el servicio hasta que aceptes la publicación en Render.
 
 Antes de abrir el sitio: ejecuta el esquema actualizado en Supabase, crea las cuentas permitidas desde **Authentication → Users** y desactiva los registros públicos. La app no tiene creación de cuenta; se ingresa con correo y contraseña. Comparte la URL publicada con los teléfonos; todos consultarán la misma base cloud.
 

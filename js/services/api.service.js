@@ -9,6 +9,7 @@ export class ApiService {
     this.baseUrl = ENV.SUPABASE_URL;
     this.apiKey = ENV.SUPABASE_ANON_KEY;
     this.requireRemote = ENV.REQUIRE_REMOTE_DATA;
+    this.facturacionEnabled = false;
     this.initialized = false;
     this.session = this.readSession();
     this.idleTimer = null;
@@ -49,6 +50,7 @@ export class ApiService {
         this.baseUrl = (config.supabaseUrl || this.baseUrl).replace(/\/$/, '');
         this.apiKey = config.supabaseAnonKey || this.apiKey;
         this.requireRemote = Boolean(config.requireRemoteData || this.requireRemote);
+        this.facturacionEnabled = Boolean(config.facturacionEnabled);
       }
     } catch {
       // La configuración en env.js permite desarrollo local sin endpoint de configuración.

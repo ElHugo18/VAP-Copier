@@ -2549,6 +2549,63 @@
     text-align: center;
 }
 
+.boleta-sunat-status {
+    display: grid;
+    gap: 2px;
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 11px;
+    color: #30394a;
+}
+
+.boleta-sunat-status.is-accepted {
+    border-color: #86efac;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.boleta-sunat-status.is-error {
+    border-color: #fca5a5;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.boleta-sunat-status small {
+    overflow-wrap: anywhere;
+    font-size: 10px;
+    opacity: .85;
+}
+
+.badge.danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge.neutral {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.boleta-modal-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.boleta-modal-actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media print {
+    #boletaDialog.print-mode .boleta-sunat-status {
+        display: none !important;
+    }
+}
+
 @media screen and (max-width: 760px) {
     .sales-stats-grid {
         padding: 0 16px;
@@ -2575,6 +2632,16 @@
     .boleta-header,
     .boleta-meta {
         grid-template-columns: 1fr;
+    }
+
+    .boleta-modal-actions-right {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .boleta-modal-actions-right .primary-button {
+        grid-column: 1 / -1;
     }
 }
 
