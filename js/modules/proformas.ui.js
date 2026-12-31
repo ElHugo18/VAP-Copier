@@ -193,8 +193,16 @@ export async function renderProformas(container) {
   container.querySelector('#addLine').addEventListener('click', addCatalogLine);
 
   container.querySelector('#printProforma').addEventListener('click', () => {
+    const mesesPdf = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];
+    const siglas = getClientAcronym(form.elements.cliente_nombre.value || 'CLIENTE');
+    const [anio = '', mesNum = ''] = String(form.elements.fecha_emision.value || '').split('-');
+    const mes = mesesPdf[Number(mesNum) - 1] || '';
+    document.title = [siglas, mes, anio].filter(Boolean).join(' ');
     dialog.classList.add('print-mode');
-    dialog.addEventListener('close', () => dialog.classList.remove('print-mode'), { once: true });
+    dialog.addEventListener('close', () => {
+      dialog.classList.remove('print-mode');
+      document.title = 'VAP Copier';
+    }, { once: true });
     window.print();
   });
 
@@ -453,6 +461,29 @@ export async function renderProformas(container) {
     serviceForm.elements.activo.checked = true;
     container.querySelector('#serviceFormTitle').textContent = 'Registrar servicio';
   }
+}
+
+function sanitizeFilename(value) {
+  return String(value ?? '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\\/:*?"<>|]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toUpperCase();
+}
+
+function getClientAcronym(name) {
+  const clean = sanitizeFilename(name).replace(/[.,]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!clean) return 'CLIENTE';
+  if (clean.includes('HOSPITAL SANTA ROSA')) return 'HSR';
+  if (clean.includes('DIRESA') || clean.includes('DIRECCION REGIONAL DE SALUD')) return 'DIRESA';
+  if (clean.includes('GOREMAD') || clean.includes('GOBIERNO REGIONAL')) return 'GOREMAD';
+  if (clean.includes('ESSALUD')) return 'ESSALUD';
+  const stopWords = new Set(['DE', 'DEL', 'LA', 'LAS', 'LO', 'LOS', 'EL', 'Y', 'E', 'EN', 'PARA', 'POR', 'SAC', 'SRL', 'EIRL', 'SA', 'SAA']);
+  const words = clean.split(' ').filter(w => w && !stopWords.has(w));
+  if (!words.length) return clean;
+  if (words.length === 1) return words[0];
+  return words.map(w => w[0]).join('');
 }
 
 function showToast(message, error = false) {
