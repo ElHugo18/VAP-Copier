@@ -1907,23 +1907,30 @@
     }
 
     #proformaDialog.print-mode .document-header {
-        height: 76px;
+        height: 92px;
+        gap: 10px;
         margin-top: 0;
     }
 
     #proformaDialog.print-mode .header-konica {
-        max-width: 125px;
-        height: 58px;
+        max-width: 155px;
+        width: 100%;
+        height: 76px;
     }
 
     #proformaDialog.print-mode .header-copy {
-        width: 185px;
-        height: 58px;
+        width: 245px;
+        max-width: 100%;
+        height: 82px;
+    }
+
+    #proformaDialog.print-mode .header-brands {
+        gap: 6px;
     }
 
     #proformaDialog.print-mode .header-brands img {
-        width: 84px;
-        height: 30px;
+        width: 108px;
+        height: 36px;
     }
 
     #proformaDialog.print-mode .document-services {
