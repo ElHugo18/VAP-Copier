@@ -1899,11 +1899,12 @@
 
     #proformaDialog.print-mode .proforma-document {
         width: 100%;
-        min-height: 0;
-        height: auto;
+        height: 274mm; 
+        max-height: 274mm;
         padding: 2mm 5mm 2mm;
         display: flex;
         flex-direction: column;
+        overflow: hidden;
         color: #111;
         break-inside: avoid;
         page-break-inside: avoid;
@@ -2156,11 +2157,11 @@
         flex-direction: row;
         justify-content: center;
         gap: 60px;
-        margin: 4px 0 18px;
+        margin: 4px 0 18px; 
     }
 
     #proformaDialog.print-mode .proforma-signature-image {
-        width: 195px;
+        width: 185px;
         height: auto;
     }
 
@@ -2173,6 +2174,7 @@
         gap: 8px;
         margin-top: 0;
         margin-bottom: 0;
+        flex-shrink: 0;
     }
 
     #proformaDialog.print-mode .document-footer > div {
