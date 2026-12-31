@@ -1835,9 +1835,9 @@
 
     html,
     body {
-        height: 290mm !important;
-        max-height: 290mm !important;
-        overflow: hidden !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
@@ -1897,13 +1897,16 @@
         display: none !important;
     }
 
-#proformaDialog.print-mode .proforma-document {
+    #proformaDialog.print-mode .proforma-document {
         width: 100%;
-        min-height: 280mm;
+        min-height: 0;
+        height: auto;
         padding: 2mm 5mm 2mm;
         display: flex;
         flex-direction: column;
         color: #111;
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
 
     #proformaDialog.print-mode .document-header {
