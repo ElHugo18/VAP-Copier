@@ -499,8 +499,8 @@
 }
 
 .header-brands img {
-    width: 118px;
-    height: 40px;
+    width: 130px;
+    height: 44px;
     object-fit: contain;
 }
 
@@ -739,6 +739,10 @@
 }
 
 .document-footer>div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
     border: 1px solid #777;
     padding: 8px 10px;
 }
@@ -746,9 +750,10 @@
 .document-footer label {
     display: grid;
     grid-template-columns: auto 1fr;
-    align-items: center;
+    align-items: start;
     gap: 5px;
-    font-size: 12px;
+    font-size: 13.5px;
+    line-height: 1.3;
     font-weight: 800;
     color: #30394a;
 }
@@ -1965,8 +1970,8 @@
     }
 
     #proformaDialog.print-mode .header-brands img {
-        width: 125px;
-        height: 42px;
+        width: 138px;
+        height: 46px;
     }
 
     #proformaDialog.print-mode .document-services {
@@ -2211,18 +2216,24 @@
     }
 
     #proformaDialog.print-mode .document-footer > div {
-        padding: 5px 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 4px;
+        padding: 6px 9px;
     }
 
     #proformaDialog.print-mode .document-footer label {
         grid-template-columns: auto 1fr;
-        gap: 4px;
-        font-size: 12px;
-        line-height: 1.3;
+        align-items: start;
+        gap: 5px;
+        font-size: 13.5px;
+        line-height: 1.25;
     }
 
     #proformaDialog.print-mode .document-footer label span {
-        font-size: 12px;
+        font-size: 13.5px;
+        line-height: 1.25;
     }
 
     #counterDialog.print-mode .counter-document {
@@ -2265,8 +2276,8 @@
     }
 
     #counterDialog.print-mode .header-brands img {
-        width: 125px;
-        height: 42px;
+        width: 138px;
+        height: 46px;
     }
 
     #counterDialog.print-mode .document-services {
@@ -2403,17 +2414,23 @@
     }
 
     #counterDialog.print-mode .document-footer>div {
-        padding: 3px 5px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 4px;
+        padding: 6px 9px;
     }
 
     #counterDialog.print-mode .document-footer label,
     #counterDialog.print-mode .document-footer label span {
-        font-size: 10.5px;
+        align-items: start;
+        font-size: 13.5px;
+        line-height: 1.25;
     }
 
     #counterDialog.print-mode .document-footer input {
-        height: 17px;
-        font-size: 10.5px;
+        height: 19px;
+        font-size: 13.5px;
     }
 
     #counterDialog.print-mode input,
