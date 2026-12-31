@@ -59,9 +59,9 @@ export async function renderProformas(container) {
           <section id="goodsProformaSection" class="proforma-type-section">
             <h3>DESCRIPCIÓN DEL BIEN</h3>
             <div class="proforma-items-wrap"><table id="goodsProformaTable" class="proforma-items-table">
-              <thead><tr><th>CANT.</th><th>DESCRIPCIÓN DEL BIEN</th><th>PRECIO UNITARIO S/.</th><th>COSTO TOTAL S/.</th><th class="proforma-edit-only"></th></tr></thead>
+              <thead><tr><th>CANT.</th><th>UNID.</th><th>DESCRIPCIÓN DEL BIEN</th><th>PRECIO UNITARIO S/.</th><th>COSTO TOTAL S/.</th><th class="proforma-edit-only"></th></tr></thead>
               <tbody id="goodsProformaItems"></tbody>
-              <tfoot><tr><td colspan="3"><strong>TOTAL S/.</strong></td><td><strong id="goodsProformaSubtotal">S/ 0.00</strong></td><td class="proforma-edit-only"></td></tr></tfoot>
+              <tfoot><tr><td colspan="4"><strong>TOTAL S/.</strong></td><td><strong id="goodsProformaSubtotal">S/ 0.00</strong></td><td class="proforma-edit-only"></td></tr></tfoot>
             </table></div>
           </section>
           <section id="serviceProformaSection" class="proforma-type-section" hidden>
@@ -286,18 +286,17 @@ export async function renderProformas(container) {
   function drawLines() {
     const renderRows = (items, type) => items.length ? items.map(({ item, index }) => {
       const labor = type === 'labor';
-      const catalogReference = type === 'materials' ? item.codigo : `${item.codigo} · ${item.unidad}`;
       return `<tr data-index="${index}">
         ${labor ? '' : `<td><input data-field="cantidad" type="number" min="0.01" step="0.01" value="${escapeHtml(item.cantidad)}" aria-label="Cantidad"></td>`}
-        ${type === 'materials' ? `<td>${escapeHtml(item.unidad || 'Unidad')}</td>` : ''}
-        <td><input data-field="descripcion" value="${escapeHtml(item.descripcion)}" aria-label="Descripción">${type === 'goods' ? `<small>${escapeHtml(catalogReference)}</small>` : ''}</td>
+        ${labor ? '' : `<td>${escapeHtml(item.unidad || 'Unidad')}</td>`}
+        <td><input data-field="descripcion" value="${escapeHtml(item.descripcion)}" aria-label="Descripción"></td>
         ${labor ? '' : `<td><input data-field="precio" type="number" min="0" step="0.01" value="${escapeHtml(item.precio_unitario)}" aria-label="Precio unitario"></td>`}
         ${labor ? `<td><input data-field="precio" type="number" min="0" step="0.01" value="${escapeHtml(item.precio_unitario)}" aria-label="Costo de actividad"></td>` : ''}
         ${labor ? '' : `<td class="line-amount">${money(Number(item.cantidad) * Number(item.precio_unitario))}</td>`}
         ${labor ? '' : `<td class="proforma-edit-only"><button type="button" class="row-action remove-line" aria-label="Quitar concepto">×</button></td>`}
         ${labor ? `<td class="proforma-edit-only"><button type="button" class="row-action remove-line" aria-label="Quitar actividad">×</button></td>` : ''}
       </tr>`;
-    }).join('') : `<tr><td colspan="${type === 'goods' ? 5 : type === 'labor' ? 3 : 6}"><div class="empty-state">${type === 'goods' ? 'Agrega bienes del inventario.' : type === 'labor' ? 'Agrega actividades de mano de obra.' : 'Agrega repuestos o materiales del inventario.'}</div></td></tr>`;
+    }).join('') : `<tr><td colspan="${type === 'labor' ? 3 : 6}"><div class="empty-state">${type === 'goods' ? 'Agrega bienes del inventario.' : type === 'labor' ? 'Agrega actividades de mano de obra.' : 'Agrega repuestos o materiales del inventario.'}</div></td></tr>`;
     const indexed = lineas.map((item, index) => ({ item, index }));
     const goods = indexed.filter(({ item }) => item.tipo === 'bien');
     const labor = indexed.filter(({ item }) => item.tipo === 'mano_obra');
