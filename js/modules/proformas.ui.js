@@ -265,7 +265,7 @@ export async function renderProformas(container) {
       producto_id: lineType === 'mano_obra' ? null : catalogItem.id,
       servicio_id: lineType === 'mano_obra' ? catalogItem.id : null,
       codigo: catalogItem.codigo || '',
-      descripcion: lineType === 'mano_obra' ? (catalogItem.descripcion || catalogItem.nombre) : catalogItem.nombre,
+      descripcion: String(lineType === 'mano_obra' ? (catalogItem.descripcion || catalogItem.nombre) : catalogItem.nombre || '').toUpperCase(),
       unidad: lineType === 'mano_obra' ? (catalogItem.unidad || 'Servicio') : 'Unidad',
       cantidad: 1,
       precio_unitario: Number(catalogItem.precio || 0)
@@ -290,7 +290,7 @@ export async function renderProformas(container) {
       return `<tr data-index="${index}">
         ${labor ? '' : `<td><input data-field="cantidad" type="number" min="0.01" step="0.01" value="${escapeHtml(item.cantidad)}" aria-label="Cantidad"></td>`}
         ${type === 'materials' ? `<td>${escapeHtml(item.unidad || 'Unidad')}</td>` : ''}
-        <td><input data-field="descripcion" value="${escapeHtml(item.descripcion)}" aria-label="Descripción">${labor ? '' : `<small>${escapeHtml(catalogReference)}</small>`}</td>
+        <td><input data-field="descripcion" value="${escapeHtml(item.descripcion)}" aria-label="Descripción">${type === 'goods' ? `<small>${escapeHtml(catalogReference)}</small>` : ''}</td>
         ${labor ? '' : `<td><input data-field="precio" type="number" min="0" step="0.01" value="${escapeHtml(item.precio_unitario)}" aria-label="Precio unitario"></td>`}
         ${labor ? `<td><input data-field="precio" type="number" min="0" step="0.01" value="${escapeHtml(item.precio_unitario)}" aria-label="Costo de actividad"></td>` : ''}
         ${labor ? '' : `<td class="line-amount">${money(Number(item.cantidad) * Number(item.precio_unitario))}</td>`}
