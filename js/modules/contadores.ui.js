@@ -75,7 +75,7 @@ export async function renderContadores(container) {
               <input type="hidden" name="tarifa" value="0.05">
               <input type="hidden" name="alquiler_equipo_id" value="">
               <label class="equipment-report-picker">Equipo alquilado:<select name="equipo_id"><option value="">Seleccionar equipo (opcional)</option></select></label>
-              <label>Área:<input name="area" value="ADMISION" required></label>
+              <label class="machine-area-field">Área:<input name="area" value="ADMISION" required></label>
               <label>Marca:<input name="marca" value="Ricoh"></label>
               <label>Modelo:<input name="modelo" value="MP 2555"></label>
               <label>N° de serie:<input name="numeroSerie" placeholder="C298R900123"></label>

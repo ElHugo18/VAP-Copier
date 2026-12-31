@@ -595,7 +595,7 @@
 
 .machine-fields {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: 0.9fr 1fr 1.4fr 1fr;
     gap: 8px;
     align-items: end;
 }
@@ -609,7 +609,8 @@
     font-weight: 700;
 }
 
-.machine-fields .equipment-report-picker {
+.machine-fields .equipment-report-picker,
+.machine-fields .machine-area-field {
     grid-column: 1 / -1;
     grid-template-columns: 150px minmax(0, 1fr);
 }
@@ -696,7 +697,7 @@
 
 .counter-signature-image {
     display: block;
-    width: 190px;
+    width: 235px;
     max-width: 100%;
     height: auto;
     margin-top: 4px;
@@ -1102,7 +1103,8 @@
         font-size: 12px;
     }
 
-    #counterDialog .machine-fields .equipment-report-picker {
+    #counterDialog .machine-fields .equipment-report-picker,
+    #counterDialog .machine-fields .machine-area-field {
         grid-column: 1 / -1;
         grid-template-columns: minmax(0, 1fr);
     }
@@ -1454,7 +1456,7 @@
 
 .proforma-signature-image {
     display: block;
-    width: 220px;
+    width: 235px;
     max-width: 100%;
     height: auto;
     object-fit: contain;
@@ -1899,7 +1901,8 @@
     #counterDialog.print-mode .modal-actions,
     #counterDialog.print-mode .document-observations,
     #counterDialog.print-mode .counter-client-picker,
-    #counterDialog.print-mode .equipment-report-picker {
+    #counterDialog.print-mode .equipment-report-picker,
+    #counterDialog.print-mode .machine-area-field {
         display: none !important;
     }
 
@@ -2193,8 +2196,8 @@
     }
 
     #proformaDialog.print-mode .proforma-signature-image {
-        width: 185px;
-        max-width: 185px;
+        width: 225px;
+        max-width: 225px;
         height: auto;
     }
 
@@ -2329,7 +2332,8 @@
     }
 
     #counterDialog.print-mode .machine-fields {
-        gap: 4px;
+        grid-template-columns: 0.9fr 1fr 1.4fr 1fr;
+        gap: 6px;
     }
 
     #counterDialog.print-mode .machine-fields label,
@@ -2392,7 +2396,7 @@
     }
 
     #counterDialog.print-mode .counter-signature-image {
-        width: 170px;
+        width: 225px;
         height: auto;
         margin-top: 2px;
     }
